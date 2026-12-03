@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Guide de présentation orale — LMK.SISR</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+:root{--bg:#050810;--ac:#00d4ff;--ac2:#7b5ea7;--or:#ff9a6b;--tx:#e8f4f8;--dim:rgba(232,244,248,.66);--fd:'Syne',sans-serif;--fm:'JetBrains Mono',monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font-family:var(--fd);line-height:1.65}
+.wrap{max-width:900px;margin:0 auto;padding:56px 24px 60px}
+.tag{font-family:var(--fm);font-size:.68rem;color:var(--ac);letter-spacing:.16em;text-transform:uppercase}
+h1{font-size:clamp(2rem,5vw,3rem);font-weight:800;line-height:1.1;margin:8px 0 10px}
+h1 span{background:linear-gradient(135deg,#00d4ff,#7b5ea7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.lead{color:var(--dim)}
+h2{font-size:1.35rem;font-weight:800;margin:38px 0 6px;padding-top:6px;border-top:1px solid rgba(0,212,255,.18)}
+h2 small{font-family:var(--fm);font-size:.66rem;color:var(--ac);letter-spacing:.1em;display:block;margin-bottom:2px;text-transform:uppercase}
+h3{font-size:1rem;margin:18px 0 6px;color:var(--ac)}
+p,li{font-size:.92rem;color:var(--dim)}
+ul,ol{padding-left:22px;margin:6px 0}li{margin:4px 0}
+strong{color:var(--tx)}
+.card{background:rgba(13,20,38,.6);border:1px solid rgba(0,212,255,.16);border-radius:14px;padding:18px 22px;margin:12px 0}
+.say{border-left:3px solid var(--ac);background:rgba(0,212,255,.05);padding:12px 16px;border-radius:0 10px 10px 0;margin:10px 0;color:var(--tx);font-size:.93rem}
+.say::before{content:'À DIRE';display:block;font-family:var(--fm);font-size:.6rem;letter-spacing:.14em;color:var(--ac);margin-bottom:4px}
+.tip{border:1px dashed rgba(255,154,107,.55);background:rgba(255,107,53,.06);border-radius:10px;padding:10px 14px;color:#ffb08f;font-size:.86rem;margin:10px 0}
+table{width:100%;border-collapse:collapse;font-size:.85rem;margin:10px 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.08);vertical-align:top;color:var(--dim)}
+th{font-family:var(--fm);font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ac)}
+td b{color:var(--tx)}
+code{font-family:var(--fm);font-size:.8em;color:#9ff0c4}
+.btn{display:inline-block;margin-top:18px;font-family:var(--fm);font-size:.72rem;padding:10px 18px;border-radius:10px;border:1px solid rgba(0,212,255,.4);background:rgba(0,212,255,.1);color:var(--ac);cursor:pointer;text-transform:uppercase;letter-spacing:.06em;text-decoration:none}
+@media print{
+ body{background:#fff;color:#111}.btn{display:none}.wrap{padding:0}
+ p,li,td{color:#222}strong,td b{color:#000}h1 span{-webkit-text-fill-color:#0a5;color:#0a5;background:none}
+ h3,th,.tag,h2 small,.say::before{color:#064}h2{border-color:#9bc}
+ .card{background:#fff;border-color:#bbb;break-inside:avoid}.say{background:#eefaff;border-color:#2a8;color:#000;break-inside:avoid}
+ .tip{background:#fff3ea;color:#600;break-inside:avoid}code{color:#064}h2{break-after:avoid}tr{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="tag">// guide de présentation</div>
+<h1>Comment je <span>présente</span> tout ça</h1>
+<p class="lead">Mon fil conducteur, mes phrases d'introduction, l'ordre des démonstrations et les réflexes à avoir devant le jury. Les textes « À dire » sont à reformuler avec tes mots : le but est de les connaître assez pour ne plus les lire.</p>
+<a class="btn" href="index.html">← Portfolio</a> <a class="btn" href="revision.html">Fiches de révision</a> <a class="btn" href="javascript:window.print()">🖨️ Imprimer / PDF</a>
+
+<h2><small>1 · Le principe</small>Trois messages à faire passer</h2>
+<div class="card"><ol>
+<li><strong>Je comprends</strong> : j'explique le problème du client avant de parler de technique.</li>
+<li><strong>Je sais faire</strong> : je montre une démonstration ou une preuve (test, capture) pour chaque mission.</li>
+<li><strong>Je maintiens</strong> : la supervision (Zabbix) et le support (GLPI) montrent que je pense à la vie du système après l'installation.</li>
+</ol></div>
+<p>Pour chaque mission, je suis toujours le même fil : <strong>contexte → problème → solution → réalisation → preuve → résultat</strong>. Ça évite de se perdre et le jury s'y retrouve.</p>
+
+<h2><small>2 · Le plan global</small>Découper la présentation en 3 blocs</h2>
+<table>
+<tr><th>Bloc</th><th>Missions</th><th>Message</th></tr>
+<tr><td><b>Introduction</b></td><td>Moi, parcours, portfolio</td><td>Qui je suis, ce que je cherche, comment est organisé mon dossier</td></tr>
+<tr><td><b>A · Réseau</b></td><td>M1 DHCP, M2 VLAN, M4 pfSense, M5 haute disponibilité</td><td>Un réseau organisé, protégé et qui ne tombe pas</td></tr>
+<tr><td><b>B · Systèmes Windows</b></td><td>M3 AD &amp; GPO, M6 fichiers (NTFS, ABE, FSRM)</td><td>Des comptes, des règles et des données maîtrisés</td></tr>
+<tr><td><b>C · Services et MCO</b></td><td>M7 GLPI, M8 Zabbix</td><td>Garder l'ensemble en état de marche : support et supervision</td></tr>
+<tr><td><b>Veille et conclusion</b></td><td>Ransomware, Zero Trust, IA</td><td>Je me tiens informé et je relie la sécurité à mes missions</td></tr>
+</table>
+<div class="tip">Si le temps est court, présente en détail 2 ou 3 missions (par exemple M5, M3, M8, une par bloc) et résume les autres en une phrase. Garde les autres pour les questions du jury.</div>
+
+<h2><small>3 · L'introduction</small>Ma première minute</h2>
+<div class="say">Bonjour, je m'appelle Lenny Mashala Nkole, je suis étudiant en BTS SIO option SISR au CFA INSTA à Paris. Je m'intéresse aux infrastructures : réseaux Cisco, serveurs Windows et Linux, supervision. Aujourd'hui je vous présente huit missions réalisées en maquette, regroupées en trois blocs : le réseau, les systèmes Windows et le maintien en condition opérationnelle. Je termine par ma veille technologique. Tout est accessible sur mon portfolio, avec une fiche et des tests pour chaque mission.</div>
+
+<h2><small>4 · Bloc A</small>Réseau</h2>
+<h3>M1 — DHCP et routage</h3>
+<div class="say">Dans la mission 1, le client est un établissement scolaire avec 300 élèves et 50 personnels. Toutes les adresses étaient saisies à la main : conflits, erreurs, et environ 15 minutes par poste. J'ai mis en place un DHCP sur les routeurs Cisco, avec deux VLAN et un routage RIPv2 entre les sites. Résultat : plus aucun conflit et moins d'une minute par poste.</div>
+<p><strong>Démo :</strong> ipconfig sur un PC (adresse reçue) puis ping entre VLAN. <strong>Lien avec la suite :</strong> « une fois les adresses distribuées, il faut séparer les services : c'est la mission 2. »</p>
+
+<h3>M2 — VLAN (Free)</h3>
+<div class="say">Chez Free, le réseau était à plat : tous les services mélangés. J'ai créé quatre VLAN, un par service, avec un routeur qui contrôle les passages. Sur la maquette, les VLAN Support et R&amp;D sont testés de bout en bout, et les deux autres suivent la même méthode.</div>
+<p><strong>Démo :</strong> show vlan brief, ping entre VLAN 10 et 11.</p>
+
+<h3>M4 — pfSense (NAT, PAT, filtrage)</h3>
+<div class="say">Pour Eco-Tech, j'ai installé un pare-feu pfSense entre Internet et le réseau interne. Le NAT cache les adresses internes derrière l'IP publique, la redirection de ports ouvre seulement le serveur web, et les règles ne laissent passer que DNS, HTTP et HTTPS. C'est le principe du moindre privilège.</div>
+<p><strong>Démo :</strong> <code>curl icanhazip.com</code> doit afficher l'IP publique ; montrer les règles dans l'interface web.</p>
+
+<h3>M5 — Haute disponibilité (Capgemini)</h3>
+<div class="say">Chez Capgemini, il y avait trois points uniques de défaillance. J'ai ajouté HSRP pour la passerelle, une agrégation de liens LACP entre les switchs, et Rapid-PVST+ pour éviter les boucles. Si un routeur ou un câble tombe, le réseau continue.</div>
+<p><strong>Démo :</strong> <code>show standby brief</code>, couper un lien et relancer le ping. Mot clé à placer : <strong>RTO proche de zéro</strong>.</p>
+
+<h2><small>5 · Bloc B</small>Systèmes Windows</h2>
+<h3>M3 — Active Directory et GPO</h3>
+<div class="say">Pour le Campus Numérique, les postes avaient des comptes locaux sans contrôle. J'ai installé Active Directory sur Windows Server 2022, créé trois OU (étudiants, formateurs, administration) et des GPO : fond d'écran, Panneau de configuration masqué, invite de commandes bloquée et lecteur réseau. Les formateurs sont exemptés.</div>
+<p><strong>Démo :</strong> <code>gpupdate /force</code>, <code>gpresult /r</code>, connexion avec un compte étudiant. <strong>Montre l'interface graphique puis la commande équivalente</strong> (ADUC puis PowerShell).</p>
+
+<h3>M6 — Serveur de fichiers</h3>
+<div class="say">Pour SISR-Corp, tout le monde avait accès à tout. J'ai appliqué des droits NTFS par groupe, activé l'ABE pour masquer les dossiers interdits, et configuré le FSRM : quota de 2 Go, blocage des fichiers audio, vidéo et exécutables. C'est une défense en profondeur sur les données.</div>
+<p><strong>Démo :</strong> vue d'un utilisateur RH (il ne voit que son dossier), copie d'un fichier interdit refusée.</p>
+
+<h2><small>6 · Bloc C</small>Services et MCO</h2>
+<h3>M7 — GLPI</h3>
+<div class="say">À SISR-Corp, l'inventaire était dans Excel et le support par mail. J'ai installé GLPI sur Debian 12 avec Apache, MariaDB et PHP 8.2. L'agent remonte l'inventaire tout seul, et les tickets ont des catégories et des délais de prise en charge de 1 à 8 heures.</div>
+<p><strong>Démo :</strong> ouvrir un ticket, montrer la catégorie, la priorité et le SLA.</p>
+
+<h3>M8 — Zabbix</h3>
+<div class="say">Chez Aura-Technologie, les pannes étaient découvertes par les utilisateurs. J'ai installé Zabbix 7 : le pare-feu est supervisé en SNMP, le serveur Active Directory par un agent, avec des seuils d'alerte et un tableau de bord. On passe d'une exploitation réactive à une exploitation proactive.</div>
+<p><strong>Démo :</strong> tableau de bord, un trigger, un hôte avec son template.</p>
+<div class="say"><strong>Transition vers la conclusion :</strong> « La supervision détecte, GLPI trace et suit l'intervention : c'est le maintien en condition opérationnelle, qui relie toutes mes missions. »</div>
+
+<h2><small>7 · La veille</small>Ma présentation en une minute</h2>
+<div class="say">Ma veille porte sur trois sujets. D'abord les ransomwares, avec la triple extorsion : chiffrer, menacer de publier, et faire pression sur les clients. La parade, ce sont des sauvegardes 3-2-1 avec une copie déconnectée. Ensuite le Zero Trust : ne faire confiance à personne par défaut, avec MFA et microsegmentation. Enfin l'IA, utile pour détecter les comportements anormaux avec l'UEBA, mais aussi utilisée pour des mails d'hameçonnage plus crédibles. Mes sources sont l'ANSSI et le CERT-FR.</div>
+<div class="tip">Avant l'oral, revérifie chaque chiffre de ta veille avec sa source. Annonce toujours la source : « d'après l'ANSSI… ».</div>
+
+<h2><small>8 · Les réflexes</small>Se comporter comme un technicien</h2>
+<div class="card"><ul>
+<li><strong>Parle en actions</strong> : « je me connecte au serveur, j'ouvre la console, je crée l'OU… ». Le jury doit entendre ton raisonnement.</li>
+<li><strong>Interface graphique ET ligne de commande</strong> : montre d'abord le chemin dans l'interface, puis cite la commande équivalente.</li>
+<li><strong>Joue le rôle</strong> : accuse réception du ticket (« j'ai bien pris en charge votre demande »), annonce ce que tu fais, vérifie avec l'utilisateur et clôture poliment.</li>
+<li><strong>Annonce les limites</strong> : « en maquette », « en production on ajouterait… ».</li>
+<li><strong>Si tu ne sais pas</strong> : dis ce que tu sais, explique comment tu chercherais (documentation, collègue de niveau 2), n'invente pas.</li>
+</ul></div>
+
+<h2><small>9 · Les questions probables</small>Questions transversales</h2>
+<table>
+<tr><th>Question</th><th>Ma réponse en une phrase</th></tr>
+<tr><td>Quelle mission t'a le plus appris ?</td><td>Choisis-en une avant (M5 ou M8) et explique ce qui t'a surpris et comment tu l'as résolu.</td></tr>
+<tr><td>Qu'est-ce que tu ferais en production ?</td><td>Sauvegardes testées, mises à jour, supervision, documentation, sécurisation (MFA, mots de passe, pare-feu).</td></tr>
+<tr><td>Quel lien entre tes missions ?</td><td>Réseau → serveurs → services : je construis, je protège, puis je maintiens (Zabbix, GLPI).</td></tr>
+<tr><td>Quelle difficulté as-tu rencontrée ?</td><td>Prépare un exemple réel : une erreur de configuration, comment tu l'as trouvée (show, ping, journaux) et corrigée.</td></tr>
+<tr><td>Comment tu te tiens informé ?</td><td>Veille ANSSI et CERT-FR, trois axes : ransomware, Zero Trust, IA.</td></tr>
+</table>
+
+<h2><small>10 · Préparation</small>La veille de l'oral et le jour J</h2>
+<div class="card"><ul>
+<li>☐ Relire les fiches et répondre aux questions <strong>sans regarder les réponses</strong>, à voix haute.</li>
+<li>☐ Se chronométrer sur toute la présentation, puis sur la version courte.</li>
+<li>☐ Apprendre le tableau de synthèse par cœur : ne pas compter sur sa lecture à l'écran.</li>
+<li>☐ <strong>Plan B</strong> : fiches et tableau imprimés, PDF des missions sur clé USB, ordinateur chargé.</li>
+<li>☐ Tester les liens du portfolio et les PDF avant de partir.</li>
+<li>☐ Relire le glossaire pour les mots qui bloquent encore.</li>
+</ul></div>
+<a class="btn" href="javascript:window.print()">🖨️ Imprimer / PDF</a>
+</div>
+</body>
+</html>

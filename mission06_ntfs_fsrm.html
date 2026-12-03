@@ -175,7 +175,7 @@
         <div class="doc-h2"><i class="fa-solid fa-hard-drive" style="color:#ef4444;font-size:20px;"></i><span><span class="num">04</span>FSRM — Quotas & Filtres de fichiers</span></div>
 
         <div class="doc-h3"><i class="fa-solid fa-gauge" style="color:#00d4ff;"></i>4.1 — Quota 2 Go par utilisateur (type Fort)</div>
-        <p class="doc-p">Depuis la console <strong style="color:#fff;">FSRM (File Server Resource Manager)</strong>, un modèle de quota <strong style="color:#f59e0b;">« Limite de 2 Go »</strong> de type <strong style="color:#ef4444;">Fort (bloquant)</strong> est créé et appliqué à <code style="background:#000d18;padding:2px 6px;border-radius:4px;color:#ef4444;font-family:'JetBrains Mono',monospace;">D:\Donnees\SISR-Corp\Users</code>. Un seuil d'alerte à <strong style="color:#f59e0b;">75% (1,5 Go)</strong> déclenche automatiquement un e-mail d'avertissement.</p>
+        <p class="doc-p">Depuis la console <strong style="color:#fff;">FSRM (File Server Resource Manager)</strong>, un modèle de quota <strong style="color:#f59e0b;">« Limite de 2 Go »</strong> de type <strong style="color:#ef4444;">Fort (bloquant)</strong> est créé et appliqué à <code style="background:#000d18;padding:2px 6px;border-radius:4px;color:#ef4444;font-family:'JetBrains Mono',monospace;">E:\Partages\SISR-Corp\Users</code>. Un seuil d'alerte à <strong style="color:#f59e0b;">75% (1,5 Go)</strong> déclenche automatiquement un e-mail d'avertissement.</p>
 
         <div class="cli-box" style="margin-bottom:20px;">
             <div class="cli-bar"><div class="cli-dot" style="background:#ef4444;"></div><div class="cli-dot" style="background:#f59e0b;"></div><div class="cli-dot" style="background:#00dc82;"></div><span style="font-size:11px;color:#ef4444;margin-left:8px;font-weight:700;">PowerShell</span><span class="cli-title">Vérification des quotas FSRM en temps réel</span></div>
@@ -185,13 +185,13 @@
                 <div style="margin-top:8px;"><span class="cli-comment"># Résultat attendu :</span></div>
                 <div><span style="color:#94a3b8;">Path                              Size        Usage       SoftLimit</span></div>
                 <div><span style="color:#475569;">----                              ----        -----       ---------</span></div>
-                <div><span class="cli-val">D:\Donnees\SISR-Corp\Users   2147483648  1610612736  False</span></div>
+                <div><span class="cli-val">E:\Partages\SISR-Corp\Users   2147483648  1610612736  False</span></div>
                 <div style="margin-top:6px;"><span class="cli-comment"># 2 Go limite · 1,5 Go utilisé (75%) · Quota fort actif</span></div>
                 <div style="margin-top:8px;"><span class="cli-comment"># Lister les filtres de fichiers actifs</span></div>
                 <div><span class="cli-prompt">PS C:\> </span><span class="cli-cmd">Get-FsrmFileScreen</span> <span class="cli-key">| Select-Object</span> <span class="cli-val">Path, IncludeGroup</span></div>
                 <div style="margin-top:6px;"><span style="color:#94a3b8;">Path                              IncludeGroup</span></div>
                 <div><span style="color:#475569;">----                              ------------</span></div>
-                <div><span class="cli-val">D:\Donnees\SISR-Corp\Users   {Audio and Video Files}</span></div>
+                <div><span class="cli-val">E:\Partages\SISR-Corp\Users   {Audio and Video Files}</span></div>
                 <div style="margin-top:8px;"><span class="cli-val">✓ Quota 2 Go (fort) actif · Filtre audio/vidéo actif</span></div>
             </div>
         </div>

@@ -86,7 +86,7 @@ footer{position:relative;z-index:1;text-align:center;font-family:var(--font-m);f
 </head>
 <body>
 <div class="bg"><div class="orb o1"></div><div class="orb o2"></div><div class="grid"></div></div>
-<nav><a class="logo keep" href="index.html">LMK<span>.SISR</span></a><div><a href="index.html#missions">Missions</a><a href="glossaire.html">Glossaire</a><a class="keep" href="index.html">← Portfolio</a></div></nav>
+<nav><a class="logo keep" href="index.html">LMK<span>.SISR</span></a><div><a href="index.html#missions">Missions</a><a href="glossaire.html">Glossaire</a><a href="guide_oral.html">Guide d'oral</a><a class="keep" href="index.html">← Portfolio</a></div></nav>
 
 <div class="wrap">
   <div class="tag">// fiches de révision</div>
@@ -126,7 +126,7 @@ table:[["VLAN 10 — Support","192.168.10.0/24 · GW .254 · ports Fa0/1–5"],[
 steps:["Switch : <code>vlan 10</code>, <code>vlan 11</code> ; port vers le routeur en <b>trunk</b> ; ports des postes en <b>access</b>.","Routeur : sous-interface <code>g0/0.10</code> avec <code>encapsulation dot1Q 10</code> et IP de passerelle.","Pool DHCP par VLAN.","RIPv2 pour annoncer les réseaux.","Test : DHCP sur un laptop, puis ping d'un VLAN vers l'autre."],
 gui:"Packet Tracer : Config du switch → onglet <b>VLAN Database</b> (numéro + nom), puis <b>Interface</b> de chaque port (Access + VLAN). En CLI :",
 code:"Switch(config)#vlan 10\nSwitch(config)#int g0/1\nSwitch(config-if)#switchport mode trunk\nSwitch(config)#int range f0/1-5\nSwitch(config-if-range)#switchport mode access\nSwitch(config-if-range)#switchport access vlan 10",
-note:"Point d'attention : dans le dossier, la configuration détaillée montre les VLAN 10 et 11 sur la maquette. Les VLAN 20 et 30 (RH, Finance) suivent exactement la même méthode. Si le jury demande, dis-le clairement : « j'ai monté 10 et 11 en maquette, 20 et 30 se font de la même façon ».",
+note:"Dans la maquette, les VLAN 10 et 11 sont raccordés et testés de bout en bout ; les VLAN 20 et 30 sont créés sur les switchs et suivent la même méthode (ports access + sous-interface dot1Q). Dis-le clairement si on te le demande.",
 terms:['VLAN','Trunk','Router-on-a-stick','Broadcast','Sous-interface','802.1Q','RIP','Wireshark'],
 q:[["Pourquoi segmenter en VLAN ?","Pour réduire les diffusions inutiles, isoler les services (sécurité) et rendre le réseau lisible : un port = un service."],["Différence entre port access et port trunk ?","Access : un seul VLAN, pour un poste. Trunk : plusieurs VLAN sur un même lien, pour relier un switch à un routeur ou à un autre switch."],["Pourquoi les VLAN ne se parlent-ils pas tout seuls ?","Chaque VLAN est un réseau séparé. Il faut un routeur (couche 3) pour passer de l'un à l'autre, et c'est là qu'on peut ajouter des règles."],["C'est quoi le router-on-a-stick ?","Un routeur avec un seul lien physique vers le switch, découpé en sous-interfaces, une par VLAN."]]},
 
@@ -179,7 +179,6 @@ table:[["Groupes AD","GS_Direction · GS_RH · GS_Technique"],["Dossiers","Direc
 steps:["Créer l'arborescence et les groupes AD.","NTFS : désactiver l'héritage, donner Modification au groupe du service.","Partage : activer <b>ABE</b>.","FSRM : créer le modèle de quota 2 Go (fort) et les filtres de fichiers.","Tester : vue d'un utilisateur RH (il ne voit que RH et Public), copie d'un fichier interdit (bloquée), quota."],
 gui:"<b>Interface graphique</b> : clic droit sur le dossier → Propriétés → Sécurité (NTFS) ; Gestionnaire de serveur → Services de fichiers → Partages → Propriétés → Paramètres (ABE) ; console <b>FSRM</b> pour quotas et filtres. <b>PowerShell</b> pour vérifier :",
 code:"icacls E:\\Partages\\SISR-Corp\\RH\nGet-FsrmQuota\nGet-FsrmFileScreen",
-note:"Point d'attention : dans le dossier, les chemins varient (E:\\Partages\\SISR-Corp dans l'analyse, D:\\Donnees\\SISR-Corp\\Users dans les tests FSRM). Face au jury, parle du « volume de données du serveur de fichiers » ou harmonise les chemins avant l'oral.",
 terms:['NTFS','ABE','FSRM','Quota','Groupe de sécurité','Moindre privilège','Défense en profondeur','Ransomware'],
 q:[["Pourquoi désactiver l'héritage ?","Pour que chaque dossier ait ses propres droits et ne reprenne pas ceux du dossier parent."],["À quoi sert l'ABE si NTFS bloque déjà l'accès ?","Elle masque les dossiers interdits. C'est une couche en plus : défense en profondeur."],["Quota fort ou faible ?","Fort : il bloque vraiment l'écriture au-delà de 2 Go. Un quota faible ne fait que prévenir."],["Pourquoi bloquer les .exe ?","Un exécutable déposé sur un partage peut propager un malware ou un ransomware."]]},
 

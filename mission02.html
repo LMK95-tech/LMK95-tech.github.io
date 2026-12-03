@@ -136,6 +136,7 @@
         <tr><td><span class="badge" style="background:rgba(0,0,0,.3);color:#64748b;border:1px solid rgba(255,255,255,.08);">Transit</span></td><td style="color:#64748b;">Liaison inter-routeurs</td><td style="font-family:'JetBrains Mono',monospace;font-size:12px;">172.16.0.0/24</td><td style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#94a3b8;">R0:.254 / R1:.253</td><td style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#64748b;">Gi0/1</td></tr>
       </tbody>
     </table>
+      <p class="doc-p" style="margin-top:14px;font-size:13px;color:#94a3b8;"><strong style="color:#fff;">Périmètre de la maquette :</strong> les 4 VLAN (10, 11, 20, 30) sont créés dans la base VLAN des deux switchs. Les VLAN 10 (Support) et 11 (R&amp;D) sont raccordés, adressés et testés de bout en bout sur la maquette Packet Tracer ; les VLAN 20 (RH) et 30 (Finance) suivent la même méthode : ports en mode access et sous-interface dot1Q dédiée.</p>
   </div>
 </section>
 
@@ -189,6 +190,8 @@
 <span class="cli-comment">! ── VLANs ──────────────────────────────────────</span>
 <span class="cli-prompt">Switch(config)#</span><span class="cli-key">vlan</span> <span class="cli-val">10</span>
 <span class="cli-prompt">Switch(config-vlan)#</span><span class="cli-key">vlan</span> <span class="cli-val">11</span>
+<span class="cli-prompt">Switch(config-vlan)#</span><span class="cli-key">vlan</span> <span class="cli-val">20</span>
+<span class="cli-prompt">Switch(config-vlan)#</span><span class="cli-key">vlan</span> <span class="cli-val">30</span>
 <span class="cli-comment">! ── Trunk vers Router0 ──────────────────────────</span>
 <span class="cli-prompt">Switch(config-vlan)#</span><span class="cli-cmd">int g0/1</span>
 <span class="cli-prompt">Switch(config-if)#</span><span class="cli-key">switchport mode trunk</span>
@@ -209,6 +212,8 @@
   <div class="cli-body">
 <span class="cli-prompt">Switch(config)#</span><span class="cli-key">vlan</span> <span class="cli-val">10</span>
 <span class="cli-prompt">Switch(config-vlan)#</span><span class="cli-key">vlan</span> <span class="cli-val">11</span>
+<span class="cli-prompt">Switch(config-vlan)#</span><span class="cli-key">vlan</span> <span class="cli-val">20</span>
+<span class="cli-prompt">Switch(config-vlan)#</span><span class="cli-key">vlan</span> <span class="cli-val">30</span>
 <span class="cli-prompt">Switch(config-vlan)#</span><span class="cli-cmd">int g0/1</span>
 <span class="cli-prompt">Switch(config-if)#</span><span class="cli-key">switchport mode trunk</span>
 <span class="cli-prompt">Switch(config-if)#</span><span class="cli-cmd">int r f0/1-5</span>
