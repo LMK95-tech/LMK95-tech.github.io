@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Fiches de révision — LMK.SISR</title>
+<meta name="description" content="Fiches de révision des 8 missions E5, du MCO et de la veille technologique, expliquées simplement." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;600&display=swap" rel="stylesheet" />
+<style>
+:root{--bg-0:#050810;--bg-2:#0d1426;--accent:#00d4ff;--accent-2:#7b5ea7;--accent-3:#ff6b35;--green:#00dc82;--glass-bg:rgba(13,20,38,.55);--glass-border:rgba(0,212,255,.15);--text:#e8f4f8;--text-dim:rgba(232,244,248,.62);--font-d:'Syne',sans-serif;--font-m:'JetBrains Mono',monospace;--r:14px;--c:#00d4ff}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg-0);color:var(--text);font-family:var(--font-d);min-height:100vh;line-height:1.6}
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(100px);opacity:.16}
+.o1{width:560px;height:560px;background:radial-gradient(circle,#00d4ff,transparent 70%);top:-200px;left:-150px}
+.o2{width:480px;height:480px;background:radial-gradient(circle,#7b5ea7,transparent 70%);top:45%;right:-120px}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,212,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,.03) 1px,transparent 1px);background-size:60px 60px}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;background:rgba(5,8,16,.82);backdrop-filter:blur(20px);border-bottom:1px solid rgba(0,212,255,.1)}
+nav a{font-family:var(--font-m);font-size:.72rem;color:var(--text-dim);text-decoration:none;letter-spacing:.06em;text-transform:uppercase;margin-left:20px}
+nav a:hover{color:var(--accent)}
+nav .logo{margin:0;color:var(--accent);font-weight:600;font-size:.95rem;text-transform:none}
+nav .logo span{color:var(--text)}
+.wrap{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:90px 24px 60px}
+.tag{font-family:var(--font-m);font-size:.68rem;color:var(--accent);letter-spacing:.16em;text-transform:uppercase}
+h1{font-size:clamp(2rem,4.5vw,3.2rem);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:8px 0 12px}
+h1 .al{background:linear-gradient(135deg,#00d4ff,#7b5ea7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.lead{color:var(--text-dim);max-width:720px;font-size:.95rem}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 8px}
+.btn{font-family:var(--font-m);font-size:.72rem;padding:10px 18px;border-radius:10px;border:1px solid rgba(0,212,255,.4);background:rgba(0,212,255,.1);color:var(--accent);cursor:pointer;text-decoration:none;letter-spacing:.06em;text-transform:uppercase;transition:.25s}
+.btn:hover{background:rgba(0,212,255,.2);transform:translateY(-2px)}
+.btn.s{border-color:rgba(255,255,255,.15);background:transparent;color:var(--text-dim)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0;position:sticky;top:60px;z-index:20;padding:12px 0;background:linear-gradient(var(--bg-0) 75%,transparent)}
+.tab{font-family:var(--font-m);font-size:.72rem;padding:8px 14px;border-radius:100px;border:1px solid rgba(255,255,255,.12);background:rgba(13,20,38,.7);color:var(--text-dim);cursor:pointer;transition:.2s}
+.tab:hover{color:var(--text);border-color:rgba(0,212,255,.35)}
+.tab.on{color:#05111c;background:var(--c);border-color:var(--c);font-weight:600}
+.glass{background:var(--glass-bg);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--glass-border);border-radius:var(--r);box-shadow:0 8px 40px rgba(0,212,255,.06),inset 0 1px 0 rgba(255,255,255,.04)}
+.fiche{display:none}.fiche.on{display:block;animation:in .4s ease}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.head{padding:30px;border-left:4px solid var(--c);margin-bottom:18px}
+.head .meta{font-family:var(--font-m);font-size:.7rem;color:var(--c);letter-spacing:.1em;text-transform:uppercase}
+.head h2{font-size:1.8rem;font-weight:800;margin:4px 0 10px}
+.one{font-size:1.02rem;color:var(--text)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.box{padding:22px 24px}
+.box h3{font-family:var(--font-m);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--c);margin-bottom:12px}
+.box p,.box li{font-size:.88rem;color:var(--text-dim)}
+.box ul,.box ol{padding-left:20px}.box li{margin:5px 0}
+.box strong{color:var(--text)}
+.analogie{background:linear-gradient(135deg,rgba(255,107,53,.1),rgba(123,94,167,.1));border-color:rgba(255,107,53,.3)}
+.analogie h3{color:#ff9a6b}
+table{width:100%;border-collapse:collapse;font-size:.82rem}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.07);vertical-align:top}
+th{font-family:var(--font-m);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--c);width:38%}
+td{color:var(--text-dim)}td b{color:var(--text)}
+pre{background:#030610;border:1px solid rgba(0,212,255,.15);border-radius:10px;padding:14px;font-family:var(--font-m);font-size:.74rem;color:#9ff0c4;overflow-x:auto;margin:8px 0;line-height:1.55;white-space:pre}
+.lbl{font-family:var(--font-m);font-size:.64rem;color:var(--text-dim);letter-spacing:.1em;text-transform:uppercase;margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--font-m);font-size:.72rem;padding:5px 12px;border-radius:100px;background:rgba(0,212,255,.08);border:1px solid rgba(0,212,255,.25);color:var(--accent);text-decoration:none}
+.chip:hover{background:rgba(0,212,255,.2)}
+details.q{border:1px solid rgba(255,255,255,.1);border-radius:10px;margin:8px 0;background:rgba(5,8,16,.5)}
+details.q summary{cursor:pointer;padding:12px 14px;font-size:.88rem;font-weight:600;list-style:none;display:flex;gap:10px}
+details.q summary::before{content:'?';font-family:var(--font-m);color:var(--c);font-weight:700}
+details.q[open] summary{color:var(--c)}
+details.q .a{padding:0 14px 14px 34px;font-size:.86rem;color:var(--text-dim)}
+.note{border:1px dashed rgba(255,107,53,.5);background:rgba(255,107,53,.06);border-radius:10px;padding:12px 14px;font-size:.82rem;color:#ffb08f;margin-top:10px}
+.full{grid-column:1/-1}
+.nav2{display:flex;justify-content:space-between;margin-top:24px}
+footer{position:relative;z-index:1;text-align:center;font-family:var(--font-m);font-size:.65rem;color:rgba(255,255,255,.25);padding:30px}
+@media(max-width:800px){.grid2{grid-template-columns:1fr}nav a:not(.logo){display:none}nav a.keep{display:inline}}
+@media print{
+ body{background:#fff;color:#111}.bg,nav,.tabs,.tools,.nav2,footer{display:none!important}
+ .wrap{padding:0}.fiche{display:block!important;page-break-before:always;animation:none}
+ .fiche:first-of-type{page-break-before:auto}
+ .glass{background:#fff;border:1px solid #bbb;box-shadow:none;backdrop-filter:none}
+ .box p,.box li,td,.lead,details.q .a{color:#222}.one,.box strong,td b{color:#000}
+ h1 .al{color:#0a5;-webkit-text-fill-color:#0a5;background:none}
+ pre{background:#f4f4f4;color:#111;border-color:#ccc}
+ details.q{background:#fff;border-color:#bbb}details.q .a{display:block}
+ .head h2,.head .meta,.box h3,th,details.q[open] summary,details.q summary::before{color:#064}
+ .chip{background:#eef;color:#003;border-color:#99c}.note{background:#fff3ea;color:#600}
+}
+</style>
+</head>
+<body>
+<div class="bg"><div class="orb o1"></div><div class="orb o2"></div><div class="grid"></div></div>
+<nav><a class="logo keep" href="index.html">LMK<span>.SISR</span></a><div><a href="index.html#missions">Missions</a><a href="glossaire.html">Glossaire</a><a class="keep" href="index.html">← Portfolio</a></div></nav>
+
+<div class="wrap">
+  <div class="tag">// fiches de révision</div>
+  <h1>Comprendre pour <span class="al">présenter</span></h1>
+  <p class="lead">Une fiche par mission. Chaque fiche part de zéro : une phrase pour résumer, une image pour comprendre, les chiffres à retenir, les étapes, puis des questions du jury avec réponses cachées (clique pour voir, d'abord essaie de répondre sans regarder). Les mots en bleu renvoient au glossaire.</p>
+  <div class="tools">
+    <button class="btn" onclick="window.print()">🖨️ Imprimer / PDF (toutes les fiches)</button>
+    <button class="btn s" onclick="toggleAll()">Tout ouvrir / fermer les réponses</button>
+  </div>
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div id="fiches"></div>
+</div>
+<footer>© 2026 Mashala Nkole Lenny · BTS SIO SISR · INSTA Paris</footer>
+
+<script>
+const F=[
+/* ================= M1 ================= */
+{id:'m1',tab:'M1 · DHCP',c:'#00d4ff',meta:'Mission 01 · Orange / Éducation Nationale',title:'DHCP & Routage',
+one:"Je fais en sorte que chaque ordinateur reçoive tout seul son adresse réseau, et que les deux réseaux de l'établissement (administration et élèves) puissent se parler grâce à deux routeurs Cisco.",
+story:["Établissement scolaire client d'Orange : <strong>300 élèves</strong> et <strong>50 personnels</strong>.","Avant : toutes les adresses IP étaient saisies <strong>à la main</strong> → conflits d'adresses, passerelles mal tapées, ~<strong>15 min</strong> par poste, aucun suivi.","Matériel : 2 routeurs Cisco 2911, 2 switchs 2950T-24, maquette sous Packet Tracer."],
+analogie:"Un hôtel. Le DHCP, c'est la réception : elle donne une chambre (une adresse) à chaque client qui arrive. Sans réception, deux clients choisissent la même chambre : c'est le conflit d'adresses. Le VLAN, ce sont deux étages séparés (un pour l'administration, un pour les élèves). Le routeur, c'est l'ascenseur qui permet d'aller d'un étage à l'autre.",
+solution:["<strong>VLAN 2</strong> (administration) et <strong>VLAN 3</strong> (élèves) : deux réseaux séparés.","<strong>DHCP sur les routeurs</strong> : chaque routeur distribue les adresses de son réseau (un « pool » par VLAN).","<strong>Sous-interface dot1Q</strong> : un seul câble porte plusieurs VLAN grâce à une étiquette.","<strong>RIPv2</strong> : les deux routeurs s'échangent leurs routes automatiquement."],
+table:[["VLAN 2 — Admin","192.168.2.0/24 · passerelle 192.168.2.254 · 50 personnels"],["VLAN 3 — Élèves","192.168.3.0/24 · passerelle 192.168.3.254 · 300 élèves"],["Réseau de transit","172.16.0.0/24 entre Router0 et Router1"],["DNS donné aux postes","8.8.8.8"],["Résultat","0 conflit · < 1 min par poste (avant ~15 min) · 4 tests de validation réussis"]],
+steps:["Sur les switchs : créer les VLAN, mettre le port vers le routeur en <b>trunk</b>, mettre les ports des postes en <b>access</b> dans le bon VLAN.","Sur le routeur : activer l'interface, créer la <b>sous-interface</b> avec <code>encapsulation dot1Q</code> et lui donner l'IP de passerelle.","Créer le <b>pool DHCP</b> (réseau, passerelle, DNS).","Activer <b>RIPv2</b> et annoncer les 3 réseaux.","Sauvegarder (<code>write memory</code>) puis tester : <code>ipconfig</code> sur un poste, <code>ping</code> entre VLAN."],
+gui:"Packet Tracer : cliquer sur le routeur → onglet <b>Config</b> → <b>INTERFACE</b> (IP, état on) ; sur un PC → <b>Desktop → IP Configuration → DHCP</b>. En CLI c'est plus rapide et c'est ce que montre le dossier :",
+code:"Router(config)#int g0/1.2\nRouter(config-subif)#encapsulation dot1Q 2\nRouter(config-subif)#ip address 192.168.2.254 255.255.255.0\nRouter(config)#ip dhcp pool vlan2\nRouter(dhcp-config)#network 192.168.2.0 255.255.255.0\nRouter(dhcp-config)#default-router 192.168.2.254\nRouter(dhcp-config)#dns-server 8.8.8.8\nRouter(config)#router rip\nRouter(config-router)#version 2\nRouter#write memory",
+terms:['DHCP','VLAN','Trunk','802.1Q','Sous-interface','Routeur','RIP','Passerelle','Adresse IP','Switch','Ping'],
+q:[["Pourquoi un DHCP plutôt que des IP fixes ?","Pour supprimer les conflits d'adresses et les erreurs de saisie, centraliser la gestion et passer de ~15 minutes par poste à moins d'une minute."],["À quoi sert « encapsulation dot1Q 2 » ?","À dire à la sous-interface de lire et d'écrire les trames étiquetées VLAN 2. Un seul câble physique peut ainsi servir plusieurs VLAN."],["Pourquoi RIPv2 ?","Pour que Router0 et Router1 apprennent seuls les réseaux de l'autre. Si on ajoute un réseau, pas besoin de refaire les routes à la main."],["Comment prouves-tu que ça marche ?","Un poste reçoit bien une adresse de la bonne plage avec la bonne passerelle (ipconfig), et le ping entre VLAN répond avec 0 % de perte."],["Que se passe-t-il si on oublie « write memory » ?","La configuration est perdue au redémarrage du routeur, car elle n'était que dans la mémoire vive."]]},
+
+/* ================= M2 ================= */
+{id:'m2',tab:'M2 · VLAN',c:'#7b5ea7',meta:'Mission 02 · Free (infrastructure interne)',title:'Segmentation par VLAN',
+one:"Je sépare le réseau de l'entreprise en quatre « pièces » (une par service) pour que la Finance ne voie plus le trafic de la R&D, et un routeur contrôle les passages entre pièces.",
+story:["Avant : un <strong>réseau à plat</strong>, tout le monde dans le même espace : les messages de diffusion saturent tout, et un poste de la Finance pourrait espionner la R&D avec Wireshark.","4 services : Support, R&D, RH, Finance.","Matériel : 2 routeurs Cisco 2911, 2 switchs Catalyst 2960."],
+analogie:"Un open space où tout le monde entend tout. On construit des bureaux fermés : un par service. Les portes passent toutes par un seul couloir surveillé (le routeur). C'est le « router-on-a-stick » : un seul câble, plusieurs bureaux.",
+solution:["<strong>4 VLAN</strong> : 10 Support, 11 R&D, 20 RH, 30 Finance.","<strong>Router-on-a-stick</strong> : une sous-interface par VLAN sur le routeur.","Liaison entre routeurs par un réseau de transit + <strong>RIPv2</strong>.","DHCP sur les routeurs, comme en mission 1."],
+table:[["VLAN 10 — Support","192.168.10.0/24 · GW .254 · ports Fa0/1–5"],["VLAN 11 — R&D","192.168.11.0/24 · GW .254 · ports Fa0/6–10"],["VLAN 20 — RH","192.168.20.0/24 · GW .254 · ports Fa0/11–15"],["VLAN 30 — Finance","192.168.30.0/24 · GW .254 · ports Fa0/16–20"],["Transit","172.16.0.0/24 (R0 = .254, R1 = .253)"],["Résultat","4 VLAN actifs · 0 % de perte · ~5 ms entre VLAN"]],
+steps:["Switch : <code>vlan 10</code>, <code>vlan 11</code> ; port vers le routeur en <b>trunk</b> ; ports des postes en <b>access</b>.","Routeur : sous-interface <code>g0/0.10</code> avec <code>encapsulation dot1Q 10</code> et IP de passerelle.","Pool DHCP par VLAN.","RIPv2 pour annoncer les réseaux.","Test : DHCP sur un laptop, puis ping d'un VLAN vers l'autre."],
+gui:"Packet Tracer : Config du switch → onglet <b>VLAN Database</b> (numéro + nom), puis <b>Interface</b> de chaque port (Access + VLAN). En CLI :",
+code:"Switch(config)#vlan 10\nSwitch(config)#int g0/1\nSwitch(config-if)#switchport mode trunk\nSwitch(config)#int range f0/1-5\nSwitch(config-if-range)#switchport mode access\nSwitch(config-if-range)#switchport access vlan 10",
+note:"Point d'attention : dans le dossier, la configuration détaillée montre les VLAN 10 et 11 sur la maquette. Les VLAN 20 et 30 (RH, Finance) suivent exactement la même méthode. Si le jury demande, dis-le clairement : « j'ai monté 10 et 11 en maquette, 20 et 30 se font de la même façon ».",
+terms:['VLAN','Trunk','Router-on-a-stick','Broadcast','Sous-interface','802.1Q','RIP','Wireshark'],
+q:[["Pourquoi segmenter en VLAN ?","Pour réduire les diffusions inutiles, isoler les services (sécurité) et rendre le réseau lisible : un port = un service."],["Différence entre port access et port trunk ?","Access : un seul VLAN, pour un poste. Trunk : plusieurs VLAN sur un même lien, pour relier un switch à un routeur ou à un autre switch."],["Pourquoi les VLAN ne se parlent-ils pas tout seuls ?","Chaque VLAN est un réseau séparé. Il faut un routeur (couche 3) pour passer de l'un à l'autre, et c'est là qu'on peut ajouter des règles."],["C'est quoi le router-on-a-stick ?","Un routeur avec un seul lien physique vers le switch, découpé en sous-interfaces, une par VLAN."]]},
+
+/* ================= M3 ================= */
+{id:'m3',tab:'M3 · AD & GPO',c:'#a855f7',meta:'Mission 03 · Campus Numérique · campus.lan',title:'Active Directory & GPO',
+one:"Je crée un annuaire central (Active Directory) où chaque personne a un seul compte, puis j'applique automatiquement des règles (GPO) selon le groupe : restrictions pour les étudiants, liberté pour les formateurs.",
+story:["Campus : <strong>200 étudiants</strong> et <strong>50 formateurs</strong>, postes Windows 10/11.","Avant : chaque PC avait ses comptes locaux (« workgroup »), aucun contrôle, travaux perdus, et modifier une règle = intervenir sur 200 postes.","Serveur : Windows Server 2022, nom <b>SRV-AD</b>, domaine <b>campus.lan</b>."],
+analogie:"Active Directory = le registre central d'une école : chaque personne est inscrite une fois, avec son badge valable partout. Les GPO = le règlement intérieur qui s'applique automatiquement selon la classe : les étudiants ont des règles, les profs en sont dispensés.",
+solution:["Rôle <strong>AD DS</strong> installé et serveur promu <strong>contrôleur de domaine</strong>.","3 <strong>OU</strong> (dossiers de rangement) : ETUDIANTS, FORMATEURS, ADMINISTRATION.","Groupes : GRP_ETUDIANTS, GRP_FORMATEURS, GRP_ADMINS.","<strong>GPO</strong> : fond d'écran imposé, Panneau de configuration masqué, invite de commandes bloquée, lecteur réseau <b>S:</b> vers le dossier Devoirs.","Formateurs : héritage des GPO désactivé (pas de restriction)."],
+table:[["Domaine / serveur","campus.lan · SRV-AD · Windows Server 2022"],["GPO_FOND_ECRAN","fond d'écran imposé aux étudiants"],["GPO_RESTRICTIONS","NoControlPanel = 1 · DisableCMD = 1"],["GPO_LECTEUR_DEVOIRS","lecteur S: → \\\\SRV-AD\\Devoirs"],["Mot de passe","12 caractères min · expire à 42 jours · verrouillage après 5 essais · complexité activée"]],
+steps:["Installer le rôle <b>AD DS</b> puis promouvoir le serveur en contrôleur de domaine (nouvelle forêt campus.lan).","Créer les <b>OU</b> et les <b>comptes</b>, les ajouter aux groupes.","Créer les <b>GPO</b> et les lier à l'OU ETUDIANTS ; désactiver l'héritage pour FORMATEURS.","Joindre les postes au domaine.","Tester : <code>gpupdate /force</code>, <code>gpresult /r</code>, ouverture de session étudiant."],
+gui:"<b>Interface graphique</b> : Gestionnaire de serveur → Ajouter des rôles et fonctionnalités → AD DS → promouvoir ; « Utilisateurs et ordinateurs Active Directory » (ADUC) pour les OU et comptes ; « Gestion de stratégie de groupe » (GPMC) pour les GPO ; poste client : Paramètres système → Domaine. <b>En ligne de commande</b> :",
+code:"Install-WindowsFeature AD-Domain-Services -IncludeManagementTools\nInstall-ADDSForest -DomainName campus.lan -InstallDns\nNew-ADOrganizationalUnit -Name ETUDIANTS -Path 'DC=campus,DC=lan'\nNew-ADUser -Name 'Martin Alice' -Path 'OU=ETUDIANTS,DC=campus,DC=lan'\ngpupdate /force\ngpresult /r",
+terms:['Active Directory','Domaine','Contrôleur de domaine','OU','GPO','Groupe de sécurité','Héritage','ADUC','PowerShell','gpupdate'],
+q:[["Pourquoi un domaine plutôt que des comptes locaux ?","Un seul compte par personne valable partout, règles appliquées de façon centralisée, et on gère 250 comptes depuis un seul endroit."],["C'est quoi une OU et pourquoi trois ?","Un dossier de rangement dans l'annuaire. Chaque OU reçoit ses propres GPO : étudiants restreints, formateurs libres, admin séparé."],["Comment un étudiant reçoit-il la restriction ?","Son compte est dans l'OU ETUDIANTS, la GPO est liée à cette OU : elle s'applique à l'ouverture de session, ou tout de suite avec gpupdate /force."],["Comment vérifies-tu qu'une GPO s'applique ?","Avec gpresult /r sur le poste : la GPO apparaît dans la liste des stratégies appliquées. Et on constate que le Panneau de configuration est masqué."],["Différence OU et groupe de sécurité ?","L'OU sert à ranger et à appliquer des GPO. Le groupe sert à donner des droits (par exemple sur un dossier)."]]},
+
+/* ================= M4 ================= */
+{id:'m4',tab:'M4 · pfSense',c:'#ff9f1c',meta:'Mission 04 · Eco-Tech Solutions',title:'NAT / PAT & filtrage pfSense',
+one:"J'installe un pare-feu pfSense entre Internet et le réseau interne : il cache les adresses internes, laisse entrer seulement le trafic voulu vers le serveur web, et bloque le reste.",
+story:["Eco-Tech : <strong>50 postes</strong> et un serveur web Debian.","Avant : un simple routeur de l'opérateur, sans filtrage : adresses internes exposées, aucune règle entrante, aucun journal, et le site inaccessible de l'extérieur.","pfSense 2.7.2 posé en coupure entre le WAN (Internet) et le LAN."],
+analogie:"Le pare-feu est le portier de l'immeuble. Le NAT : tous les habitants sortent avec l'adresse de l'immeuble, personne ne voit leur appartement. Le PAT (redirection de port) : « si quelqu'un vient pour le site web, envoyez-le au 3e étage, porte 50 ». Les règles : le portier ne laisse sortir que vers le web et les annuaires de noms.",
+solution:["<strong>NAT sortant</strong> (mode hybride) : tout le LAN sort avec l'IP publique.","<strong>PAT / redirection</strong> : ports 80 et 443 de l'IP publique → serveur web interne.","<strong>ACL</strong> sur le LAN : on autorise DNS (53), HTTP (80), HTTPS (443) ; tout le reste est bloqué (moindre privilège)."],
+table:[["IP publique (WAN)","82.124.15.67"],["LAN / passerelle","192.168.10.1/24"],["Serveur web interne","192.168.10.50"],["Interfaces pfSense","em0 = WAN · em1 = LAN"],["Règles LAN","DNS 53 ✓ · HTTP 80 ✓ · HTTPS 443 ✓ · le reste ✗"]],
+steps:["Pare-feu → NAT → Sortant : mode <b>Hybride</b>, règle 192.168.10.0/24 → WAN.","Pare-feu → NAT → <b>Redirection de port</b> : WAN:80 et WAN:443 → 192.168.10.50.","Pare-feu → <b>Règles → LAN</b> : autoriser 53, 80, 443 ; le reste est refusé par défaut.","Tester : <code>ping 8.8.8.8</code>, <code>curl icanhazip.com</code> (doit afficher 82.124.15.67), accès au portail."],
+gui:"<b>Interface web de pfSense</b> (navigateur sur 192.168.10.1) pour tout configurer ; <b>CLI</b> pour vérifier (Diagnostics → Command Prompt, ou le shell) :",
+code:"pfctl -s nat\n# nat on em0 from 192.168.10.0/24 to any -> (em0)\n# rdr on em0 proto tcp ... port 80 -> 192.168.10.50\ncurl icanhazip.com   # affiche 82.124.15.67",
+terms:['Pare-feu','pfSense','NAT','PAT','WAN / LAN','ACL','Moindre privilège','DNS'],
+q:[["Différence entre NAT et PAT ?","NAT : traduire les adresses internes en adresse publique pour sortir. PAT / redirection : envoyer le trafic entrant d'un port précis vers un serveur interne."],["Pourquoi tout bloquer sauf 53, 80, 443 ?","Moindre privilège : moins de ports ouverts = moins de surface d'attaque."],["Comment prouves-tu que le NAT marche ?","curl icanhazip.com depuis un poste du LAN renvoie l'IP publique 82.124.15.67, pas l'IP interne."],["Pourquoi le serveur web n'est-il pas directement sur Internet ?","Il reste dans le LAN, protégé ; seuls les ports 80 et 443 sont redirigés vers lui."]]},
+
+/* ================= M5 ================= */
+{id:'m5',tab:'M5 · HSRP/LACP',c:'#00dc82',meta:'Mission 05 · Capgemini',title:'Haute disponibilité : HSRP, LACP, Rapid-PVST+',
+one:"Je double les équipements et les liens critiques pour que si un routeur ou un câble tombe, le réseau continue de fonctionner tout seul, sans intervention.",
+story:["Avant : un seul routeur comme passerelle et un seul câble entre les switchs : trois « points uniques de défaillance » (SPOF).","Une panne = coupure totale ou moitié du réseau isolée, retour à la normale à la main, parfois des heures.","Matériel : 2 routeurs Cisco 2901 (Core1, Core2), 2 switchs Catalyst 2960-24TT, postes Windows."],
+analogie:"Un pont avec une seule voie : s'il casse, plus personne ne passe. HSRP = deux conducteurs de bus dont l'un se tient prêt à prendre le volant. LACP = deux voies regroupées en une : si l'une ferme, l'autre continue. Rapid-PVST+ = le panneau qui évite les boucles et réagit en moins d'une seconde.",
+solution:["<strong>HSRP</strong> : une adresse virtuelle (VIP 192.168.1.1) partagée par 2 routeurs. Les postes l'utilisent comme passerelle ; si l'actif tombe, l'autre prend le relais.","<strong>LACP / EtherChannel</strong> : Fa0/1 + Fa0/2 regroupés en un lien logique Po1 en trunk.","<strong>Rapid-PVST+</strong> : évite les boucles réseau et converge en moins d'une seconde."],
+table:[["VIP HSRP","192.168.1.1 (passerelle des postes)"],["Core1 (actif)","192.168.1.2 · priorité 110 · preempt activé"],["Core2 (secours)","192.168.1.3 · priorité 100"],["EtherChannel","Po1 · LACP · Fa0/1 + Fa0/2 · trunk"],["Résultat","Basculement HSRP < 10 s · STP < 1 s · RTO ≈ 0"]],
+steps:["Switchs : regrouper Fa0/1-2 avec <code>channel-group 1 mode active</code>, puis Po1 en trunk.","Switchs : <code>spanning-tree mode rapid-pvst</code>.","Routeurs : <code>standby 1 ip 192.168.1.1</code>, priorité 110 sur Core1, 100 sur Core2, <code>preempt</code> sur Core1.","Tester : <code>show standby brief</code>, <code>show etherchannel summary</code>, puis simuler une panne et relancer un ping."],
+gui:"Pas de réglage HSRP / LACP en graphique dans Packet Tracer : ces fonctions se configurent en <b>CLI</b> (onglet CLI du routeur ou du switch). Côté postes, onglet Desktop → Command Prompt pour les pings.",
+code:"Switch(config)#interface range fa0/1-2\nSwitch(config-if-range)#channel-group 1 mode active\nSwitch(config)#spanning-tree mode rapid-pvst\nRouter(config-if)#standby 1 ip 192.168.1.1\nRouter(config-if)#standby 1 priority 110\nRouter(config-if)#standby 1 preempt\nRouter#show standby brief\nSwitch#show etherchannel summary",
+terms:['SPOF','HSRP','VIP','Préemption','EtherChannel','LACP','Port-channel','Rapid-PVST+','Failover','RTO'],
+q:[["C'est quoi un SPOF ?","Un point qui, s'il tombe, arrête tout. Exemple : une passerelle unique."],["Comment HSRP évite-t-il la coupure ?","Les postes utilisent la VIP. Si le routeur actif tombe, le routeur de secours prend la VIP et devient actif, sans toucher aux postes."],["À quoi sert la préemption ?","À ce que Core1 (priorité 110) reprenne le rôle d'actif dès qu'il revient, au lieu de rester en secours."],["Quel intérêt de LACP ?","Deux câbles deviennent un seul lien logique : plus de débit, et si un câble casse, l'autre continue sans coupure."],["Pourquoi Rapid-PVST+ ?","Le STP classique met 30 à 50 s pour réagir. Rapid-PVST+ le fait en moins d'une seconde."]]},
+
+/* ================= M6 ================= */
+{id:'m6',tab:'M6 · NTFS/FSRM',c:'#ef4444',meta:'Mission 06 · SISR-Corp',title:'Serveur de fichiers : NTFS, ABE, FSRM',
+one:"Je mets en place un serveur de fichiers où chaque service n'accède qu'à son dossier, ne voit même pas les autres, ne peut pas saturer le disque et ne peut pas déposer de fichiers dangereux.",
+story:["Avant : documents sur les postes, partages avec « Tout le monde – Contrôle total » : un technicien pouvait lire les dossiers RH et Direction.","Risques : fuite de données, perte (pas de sauvegarde centrale), disque saturé par un seul utilisateur, fichiers .exe = porte d'entrée pour un ransomware.","Serveur Windows Server 2022, partage \\\\SERVEUR-CORP\\PartageDonnees."],
+analogie:"Un immeuble de bureaux. Les droits NTFS = la clé de chaque bureau. ABE = les portes des autres bureaux sont invisibles : on ne voit même pas qu'elles existent. Le quota = chacun a un casier de 2 Go. Le filtre FSRM = le vigile qui refuse certains colis (vidéos, exécutables).",
+solution:["<strong>NTFS</strong> au moindre privilège : un groupe AD par dossier, héritage désactivé.","<strong>ABE</strong> : un dossier non autorisé est invisible.","<strong>FSRM</strong> : quota de 2 Go bloquant, alerte à 75 %, filtres sur audio/vidéo et sur .exe, .bat, .msi."],
+table:[["Groupes AD","GS_Direction · GS_RH · GS_Technique"],["Dossiers","Direction · RH · Technique (privés) · Public (lecture seule)"],["Quota","2 Go par utilisateur, type fort (bloquant), alerte à 75 % (1,5 Go)"],["Filtres","audio/vidéo ; .exe, .bat, .msi"],["Résultat","3 groupes isolés · fuite impossible entre services"]],
+steps:["Créer l'arborescence et les groupes AD.","NTFS : désactiver l'héritage, donner Modification au groupe du service.","Partage : activer <b>ABE</b>.","FSRM : créer le modèle de quota 2 Go (fort) et les filtres de fichiers.","Tester : vue d'un utilisateur RH (il ne voit que RH et Public), copie d'un fichier interdit (bloquée), quota."],
+gui:"<b>Interface graphique</b> : clic droit sur le dossier → Propriétés → Sécurité (NTFS) ; Gestionnaire de serveur → Services de fichiers → Partages → Propriétés → Paramètres (ABE) ; console <b>FSRM</b> pour quotas et filtres. <b>PowerShell</b> pour vérifier :",
+code:"icacls E:\\Partages\\SISR-Corp\\RH\nGet-FsrmQuota\nGet-FsrmFileScreen",
+note:"Point d'attention : dans le dossier, les chemins varient (E:\\Partages\\SISR-Corp dans l'analyse, D:\\Donnees\\SISR-Corp\\Users dans les tests FSRM). Face au jury, parle du « volume de données du serveur de fichiers » ou harmonise les chemins avant l'oral.",
+terms:['NTFS','ABE','FSRM','Quota','Groupe de sécurité','Moindre privilège','Défense en profondeur','Ransomware'],
+q:[["Pourquoi désactiver l'héritage ?","Pour que chaque dossier ait ses propres droits et ne reprenne pas ceux du dossier parent."],["À quoi sert l'ABE si NTFS bloque déjà l'accès ?","Elle masque les dossiers interdits. C'est une couche en plus : défense en profondeur."],["Quota fort ou faible ?","Fort : il bloque vraiment l'écriture au-delà de 2 Go. Un quota faible ne fait que prévenir."],["Pourquoi bloquer les .exe ?","Un exécutable déposé sur un partage peut propager un malware ou un ransomware."]]},
+
+/* ================= M7 ================= */
+{id:'m7',tab:'M7 · GLPI',c:'#22d3ee',meta:'Mission 07 · SISR-Corp · srv-glpi-01',title:'GLPI 10 : inventaire et helpdesk',
+one:"J'installe GLPI sur un serveur Debian : il liste automatiquement tout le matériel et gère les demandes d'aide sous forme de tickets suivis, avec des délais à respecter.",
+story:["Avant : inventaire dans des fichiers Excel vite périmés ; demandes par téléphone ou mail, sans historique ; aucune statistique ; fins de garantie découvertes trop tard.","Serveur <b>srv-glpi-01</b>, Debian 12, IP <b>192.168.29.82</b>."],
+analogie:"GLPI est à la fois le carnet d'adresses du matériel et le guichet du support. Un utilisateur dépose un ticket comme un colis avec un numéro : on sait qui s'en occupe, où il en est, et combien de temps il a pris.",
+solution:["Pile <strong>LAMP</strong> : Linux Debian 12, Apache 2.4, MariaDB 10.11, PHP 8.2 avec ses extensions.","<strong>Agent GLPI</strong> sur chaque poste : il remonte seul processeur, mémoire, disques, logiciels.","<strong>Tickets</strong> classés par catégorie avec priorité et délai (SLA).","Tableaux de bord de suivi."],
+table:[["Serveur","srv-glpi-01 · Debian 12 · 192.168.29.82"],["Pile","Apache 2.4 · MariaDB 10.11 · PHP 8.2"],["Catégories","4 principales · 7 sous-catégories"],["SLA prise en charge","de 1 h (réseau, appli métier) à 8 h (création de compte)"],["Extensions PHP","curl, gd, intl, mbstring, mysql, xml, zip, ldap, apcu"]],
+steps:["Installer Apache, MariaDB, PHP 8.2 et les extensions (<code>apt install</code>).","Créer la base GLPI et son utilisateur dans MariaDB.","Télécharger GLPI, le placer dans <code>/var/www/html/glpi</code>, régler les droits.","Terminer l'installation dans le navigateur, puis sécuriser.","Configurer catégories, SLA, utilisateurs, installer l'agent sur les postes."],
+gui:"<b>Interface graphique</b> : assistant d'installation de GLPI dans le navigateur (http://192.168.29.82/glpi), puis menus Configuration → Intitulés (catégories) et Configuration → SLA. <b>CLI</b> pour préparer le serveur :",
+code:"apt update && apt install apache2 mariadb-server php8.2 php8.2-curl php8.2-gd php8.2-intl php8.2-mbstring php8.2-mysql php8.2-xml php8.2-zip php8.2-ldap php8.2-apcu\nsystemctl status apache2 mariadb",
+note:"Point d'attention : cette mission décrit Debian 12 / PHP 8.2. Sur ton CV, le projet GLPI mentionne Debian 13 et des options en plus (LDAP, MFA, FusionInventory). Reste cohérent à l'oral : annonce bien quelle version tu présentes.",
+terms:['GLPI','ITSM','Ticket','SLA','CMDB','Agent','LAMP','Debian','MariaDB','Apache','N1 / N2'],
+q:[["Pourquoi GLPI plutôt qu'Excel ?","L'inventaire se met à jour tout seul avec l'agent, et le support est tracé : historique, priorités, délais, statistiques."],["C'est quoi un SLA ?","Un engagement de délai : par exemple prendre en charge un incident réseau en 1 h."],["Pourquoi la pile LAMP ?","GLPI est une application web : Apache la sert, PHP l'exécute, MariaDB stocke les données, Debian héberge le tout."],["Comment l'inventaire se remplit-il ?","L'agent installé sur chaque poste envoie sa configuration à GLPI automatiquement."]]},
+
+/* ================= M8 ================= */
+{id:'m8',tab:'M8 · Zabbix',c:'#f43f5e',meta:'Mission 08 · Aura-Technologie',title:'Supervision avec Zabbix 7',
+one:"J'installe Zabbix qui surveille en permanence les serveurs et le pare-feu, et m'alerte tout de suite quand un seuil est dépassé, avant que les utilisateurs s'en aperçoivent.",
+story:["Aura-Technologie, ESN de <strong>80 collaborateurs</strong>. Avant : aucune mesure, une panne était découverte quand un utilisateur appelait (parfois plus de 2 h après).","Exemple : le disque du serveur AD se remplit, découverte 3 h plus tard, service coupé.","Serveur : <b>Aurasvrzabbix</b>, Debian 12, <b>192.168.23.53</b>, Zabbix 7.0 LTS."],
+analogie:"Zabbix est la salle de surveillance d'un hôpital : des capteurs sur chaque patient (CPU, disque, trafic), un écran central, et une alarme qui sonne quand un chiffre devient dangereux, avant que le patient ne s'effondre.",
+solution:["<strong>SNMP v2c</strong> pour le pare-feu pfSense (sans installer de programme dessus).","<strong>Agent Zabbix 2</strong> sur le serveur Windows AD et sur le serveur Zabbix.","<strong>Templates</strong> officiels pour ne pas tout créer à la main.","<strong>Triggers</strong> (seuils) avec alertes et un tableau de bord."],
+table:[["Zabbix server","127.0.0.1:10050 · agent · 192.168.23.53"],["pfSense","192.168.23.254 · SNMP v2c · UDP 161 · communauté AuraPublic"],["Aura-AD (Windows)","agent · TCP 10050"],["Volumes","128 éléments · 73 déclencheurs · 2 hôtes"],["Exemples de seuils","CPU > 90 % 5 min · disque C: > 90 % · service AD arrêté · ping pfSense en échec"]],
+steps:["Ajouter le dépôt Zabbix 7.0 et installer serveur, interface web, agent 2 et MariaDB.","Terminer l'assistant web en 6 étapes (prérequis, base, fuseau Europe/Paris…).","pfSense : Services → SNMP, activer le démon, communauté <b>AuraPublic</b>.","Dans Zabbix : ajouter les hôtes et leur appliquer les templates.","Configurer les triggers et le dashboard, puis provoquer une alerte pour tester."],
+gui:"<b>Interface graphique</b> : http://192.168.23.53/zabbix → Collecte de données → Hôtes → Créer un hôte (interface SNMP ou agent + template) ; Alertes → Actions pour les notifications. <b>CLI</b> pour vérifier :",
+code:"systemctl status zabbix-server zabbix-agent2\nzabbix_agentd -t system.cpu.util\nsnmpget -v2c -c AuraPublic 192.168.23.254 1.3.6.1.2.1.1.1.0",
+terms:['Zabbix','SNMP','Communauté SNMP','Agent','Template','Trigger','Dashboard','MCO','pfSense'],
+q:[["Pourquoi SNMP pour pfSense et un agent pour Windows ?","SNMP est déjà intégré aux équipements réseau, sans rien installer. Un agent donne plus de détails sur un serveur (services, disques)."],["C'est quoi la communauté AuraPublic ?","Un mot de passe partagé entre Zabbix et pfSense pour les requêtes SNMP en lecture. Il faut éviter « public » par défaut."],["Que fait un trigger ?","Il compare une mesure à un seuil et déclenche une alerte (mail, ticket) quand la condition est vraie."],["Quel est le gain ?","On passe d'un SI réactif à un SI proactif : détection en minutes, historique pour comprendre les pannes, SLA mesurables."]]},
+
+/* ================= MCO ================= */
+{id:'mco',tab:'MCO',c:'#00d4ff',meta:'Maintien en Condition Opérationnelle',title:'MCO : garder le système en état de marche',
+one:"Le MCO, c'est l'ensemble des gestes qui font que les systèmes fonctionnent chaque jour : surveiller, entretenir et dépanner.",
+story:["Trois piliers, que l'on retrouve dans les missions : <b>Supervision</b> (M8), <b>Maintenance</b> (sauvegardes, mises à jour), <b>Support</b> (M7).","Objectif : éviter la panne, ou la réparer vite, et mesurer la qualité du service."],
+analogie:"C'est l'entretien d'une voiture : le tableau de bord qui alerte (supervision), la révision et le contrôle technique (maintenance), le garage quand ça tombe en panne (support).",
+solution:["<strong>Supervision</strong> : Zabbix 7 (SNMP, agents), alertes, tableaux de bord.","<strong>Maintenance</strong> : mises à jour de sécurité, sauvegardes 3-2-1, tests de restauration, plans de reprise.","<strong>Support N1/N2</strong> : tickets GLPI, SLA, base de connaissances, escalade N1 → N2 → N3."],
+table:[["Supervision","Voir avant que ça casse : CPU, RAM, disque, trafic"],["Maintenance","Corriger et prévenir : patchs, sauvegardes, tests de reprise"],["Support","Répondre aux utilisateurs : tickets, priorités, délais"],["Règle 3-2-1","3 copies · 2 supports différents · 1 hors-site"]],
+steps:["Surveiller en continu avec Zabbix.","Appliquer les mises à jour et vérifier les sauvegardes régulièrement.","Traiter les demandes dans GLPI en respectant les SLA.","Documenter chaque intervention et faire un rapport régulier."],
+gui:"", code:"",
+terms:['MCO','Supervision','Ticket','SLA','Sauvegarde','PRA / PCA','N1 / N2','Zabbix','GLPI'],
+q:[["Donne un exemple concret de MCO dans tes missions.","Zabbix (M8) alerte quand le disque du serveur AD dépasse 90 %, et GLPI (M7) trace le ticket de l'intervention avec son délai."],["Différence supervision et support ?","La supervision détecte automatiquement les anomalies. Le support répond aux demandes des utilisateurs."],["Pourquoi tester les sauvegardes ?","Une sauvegarde qui ne se restaure pas ne sert à rien."]]},
+
+/* ================= VEILLE ================= */
+{id:'veille',tab:'Veille',c:'#ff6b35',meta:'Veille technologique 2025–2026',title:'Veille : ransomware, Zero Trust, IA',
+one:"Je suis trois sujets de cybersécurité qui changent mon métier : les ransomwares, le modèle Zero Trust et l'usage de l'IA, avec des sources officielles (ANSSI, CERT-FR).",
+story:["<b>Ransomware</b> : des pirates chiffrent tes données et demandent une rançon.","<b>Zero Trust</b> : on ne fait confiance à personne par défaut, on vérifie chaque accès.","<b>IA et cybersécurité</b> : l'IA aide à détecter les attaques, mais aussi à les rendre plus crédibles (phishing)."],
+analogie:"Ransomware : un cambrioleur qui verrouille ton coffre et demande de l'argent pour la clé. Zero Trust : un immeuble où même les habitants montrent leur badge à chaque porte. IA : à la fois un chien de garde plus malin et des faux mails plus convaincants.",
+solution:["<strong>Triple extorsion</strong> : chiffrer + menacer de publier les données + faire pression sur clients et partenaires.","<strong>Défenses</strong> : sauvegardes 3-2-1 avec copie déconnectée (air-gap), EDR.","<strong>Zero Trust</strong> : MFA, microsegmentation, ZTNA ; référence NIST SP 800-207.","<strong>UEBA</strong> : l'IA repère les comportements anormaux d'un utilisateur."],
+table:[["Triple extorsion","chiffrement + publication + pression sur les tiers"],["RaaS","ransomware loué comme un service"],["Règle 3-2-1-1","3 copies · 2 supports · 1 hors-site · 1 air-gap"],["Zero Trust","« Never trust, always verify »"],["UEBA","détection d'anomalies de comportement"],["Sources","ANSSI · CERT-FR · NIST · ENISA"],["Cadre légal","NIS2 · DORA"]],
+steps:["Choisir un sujet lié à mon métier.","Lire les sources officielles (ANSSI, CERT-FR) et noter dates et chiffres.","Résumer les points techniques et expliquer le lien avec mes missions.","Mettre à jour régulièrement le fil d'actualité."],
+gui:"", code:"",
+note:"Point d'attention : avant l'oral, revérifie chaque chiffre affiché sur le portfolio et dans veille.pdf (pourcentages, dates) avec la source citée. Mieux vaut dire « d'après le rapport ANSSI » qu'un chiffre dont tu ne retrouves pas l'origine.",
+terms:['Ransomware','RaaS','Triple extorsion','EDR','Air-gap','Sauvegarde','Zero Trust','MFA','Microsegmentation','ZTNA','UEBA','ANSSI','CERT-FR','NIS2','Phishing'],
+q:[["Pourquoi la règle 3-2-1 ne suffit-elle pas toujours ?","Un ransomware peut infecter les sauvegardes accessibles sur le réseau. Une copie déconnectée (air-gap) reste hors de portée."],["Que veut dire « Zero Trust » concrètement ?","Chaque accès est vérifié (MFA), le réseau est découpé en petites zones et chacun n'a que les droits nécessaires."],["Quel lien avec tes missions ?","M6 (droits minimaux, filtre des .exe), M4 (pare-feu), M3 (comptes et mots de passe), M8 (détection rapide)."],["Que sont l'ANSSI et le CERT-FR ?","L'ANSSI est l'agence de l'État pour la cybersécurité ; le CERT-FR publie ses alertes et bulletins."]]},
+
+/* ================= ORAL ================= */
+{id:'oral',tab:'Oral',c:'#fbbf24',meta:'Méthode de présentation',title:'Réussir la présentation orale',
+one:"Présenter, c'est raconter : le problème du client, ce que j'ai fait, ce que ça a changé, comme un technicien qui explique à son client.",
+story:["Chaque mission suit le même fil : <b>contexte → problème → solution → réalisation → validation → bilan</b>.","Apprends le tableau de synthèse par cœur : ne compte pas sur la lecture à l'écran.","Entraîne-toi à haute voix : la phrase « en une phrase » de chaque fiche est ton introduction."],
+analogie:"Un médecin qui explique son diagnostic : d'abord le symptôme (le problème), puis le traitement (la solution), puis la guérison (le résultat). Le jury veut entendre quelqu'un qui comprend, pas qui récite.",
+solution:["<strong>Montre en interface graphique ET en ligne de commande</strong> quand l'énoncé ne précise pas.","<strong>Joue le technicien</strong> : dire à voix haute ce que tu fais, accuser réception du ticket, conclure professionnellement avec l'utilisateur.","<strong>Annonce clairement</strong> ce qui est en maquette et ce qui est transposable.","Prépare un <b>plan B</b> si ton ordinateur ne marche pas (PDF et fiches imprimées)."],
+table:[["1 min","phrase en une ligne + contexte du client"],["2 min","problème avant / solution"],["3 min","démonstration ou captures commentées"],["1 min","résultats chiffrés + compétences"]],
+steps:["Relire la fiche de la mission, répondre aux questions sans regarder.","Dire la présentation à voix haute en se chronométrant.","Revoir le glossaire pour les termes qui bloquent.","La veille : tout préparer (documents, PDF, ordinateur chargé)."],
+gui:"", code:"",
+terms:[],
+q:[["Que faire si je ne connais pas la réponse ?","Dire ce que je sais, expliquer comment je chercherais (documentation, ticket, collègue N2) et ne pas inventer."],["Comment structurer une réponse technique ?","Pourquoi (le besoin) → comment (la solution) → preuve (le test) → résultat chiffré."]]}
+];
+
+const tabs=document.getElementById('tabs'),cont=document.getElementById('fiches');
+const slug=s=>encodeURIComponent(s);
+F.forEach((f,i)=>{
+  const b=document.createElement('button');b.className='tab';b.textContent=f.tab;b.dataset.id=f.id;b.onclick=()=>show(f.id);tabs.appendChild(b);
+  const rows=f.table.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join('');
+  const chips=f.terms.length?`<div class="box glass full"><h3>Termes à connaître</h3><div class="chips">${f.terms.map(t=>`<a class="chip" href="glossaire.html?q=${slug(t)}">${t}</a>`).join('')}</div></div>`:'';
+  const prev=F[i-1],next=F[i+1];
+  const d=document.createElement('article');d.className='fiche';d.id='f-'+f.id;d.style.setProperty('--c',f.c);
+  d.innerHTML=`
+  <div class="head glass"><div class="meta">${f.meta}</div><h2>${f.title}</h2><p class="one">${f.one}</p></div>
+  <div class="grid2">
+    <div class="box glass"><h3>1 · Le contexte</h3><ul>${f.story.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+    <div class="box glass analogie"><h3>2 · Pour comprendre simplement</h3><p>${f.analogie}</p></div>
+    <div class="box glass"><h3>3 · La solution</h3><ul>${f.solution.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+    <div class="box glass"><h3>4 · À retenir</h3><table>${rows}</table></div>
+    <div class="box glass full"><h3>5 · Les étapes</h3><ol>${f.steps.map(x=>`<li>${x}</li>`).join('')}</ol>
+      ${f.gui?`<p style="margin-top:12px">${f.gui}</p>`:''}${f.code?`<pre>${f.code.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</pre>`:''}
+      ${f.note?`<div class="note">⚠️ ${f.note}</div>`:''}</div>
+    ${chips}
+    <div class="box glass full"><h3>6 · Questions du jury (clique pour la réponse)</h3>${f.q.map(x=>`<details class="q"><summary>${x[0]}</summary><div class="a">${x[1]}</div></details>`).join('')}</div>
+  </div>
+  <div class="nav2">${prev?`<button class="btn s" onclick="show('${prev.id}')">← ${prev.tab}</button>`:'<span></span>'}${next?`<button class="btn" onclick="show('${next.id}')">${next.tab} →</button>`:''}</div>`;
+  cont.appendChild(d);
+});
+function show(id){
+  document.querySelectorAll('.fiche').forEach(e=>e.classList.toggle('on',e.id==='f-'+id));
+  document.querySelectorAll('.tab').forEach(e=>{const on=e.dataset.id===id;e.classList.toggle('on',on);if(on){const c=F.find(x=>x.id===id).c;document.documentElement.style.setProperty('--c',c);}});
+  history.replaceState(null,'','#'+id);scrollTo({top:0,behavior:'smooth'});
+}
+let openAll=false;function toggleAll(){openAll=!openAll;document.querySelectorAll('details.q').forEach(d=>d.open=openAll);}
+show((location.hash||'#m1').slice(1) in Object.fromEntries(F.map(f=>[f.id,1]))?(location.hash||'#m1').slice(1):'m1');
+</script>
+</body>
+</html>

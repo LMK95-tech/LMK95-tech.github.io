@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Glossaire — LMK.SISR</title>
+<meta name="description" content="Glossaire des termes techniques du portfolio BTS SIO SISR, expliqués en langage courant." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;600&display=swap" rel="stylesheet" />
+<style>
+:root{--bg-0:#050810;--accent:#00d4ff;--accent-2:#7b5ea7;--glass-bg:rgba(13,20,38,.55);--glass-border:rgba(0,212,255,.15);--text:#e8f4f8;--text-dim:rgba(232,244,248,.62);--font-d:'Syne',sans-serif;--font-m:'JetBrains Mono',monospace;--r:14px}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg-0);color:var(--text);font-family:var(--font-d);min-height:100vh;line-height:1.6}
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(100px);opacity:.16}
+.o1{width:560px;height:560px;background:radial-gradient(circle,#00d4ff,transparent 70%);top:-200px;left:-150px}
+.o2{width:480px;height:480px;background:radial-gradient(circle,#7b5ea7,transparent 70%);top:45%;right:-120px}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,212,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,.03) 1px,transparent 1px);background-size:60px 60px}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;background:rgba(5,8,16,.82);backdrop-filter:blur(20px);border-bottom:1px solid rgba(0,212,255,.1)}
+nav a{font-family:var(--font-m);font-size:.72rem;color:var(--text-dim);text-decoration:none;letter-spacing:.06em;text-transform:uppercase;margin-left:20px}
+nav a:hover{color:var(--accent)}
+nav .logo{margin:0;color:var(--accent);font-weight:600;font-size:.95rem;text-transform:none}
+nav .logo span{color:var(--text)}
+.wrap{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:90px 24px 60px}
+.tag{font-family:var(--font-m);font-size:.68rem;color:var(--accent);letter-spacing:.16em;text-transform:uppercase}
+h1{font-size:clamp(2rem,4.5vw,3.2rem);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:8px 0 12px}
+h1 .al{background:linear-gradient(135deg,#00d4ff,#7b5ea7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.lead{color:var(--text-dim);max-width:720px;font-size:.95rem}
+.bar{position:sticky;top:60px;z-index:20;padding:14px 0;background:linear-gradient(var(--bg-0) 80%,transparent);margin-top:22px}
+#q{width:100%;padding:14px 18px;border-radius:12px;border:1px solid rgba(0,212,255,.3);background:rgba(13,20,38,.8);color:var(--text);font-family:var(--font-m);font-size:.85rem;outline:none}
+#q:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,212,255,.15)}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.cat{font-family:var(--font-m);font-size:.7rem;padding:6px 13px;border-radius:100px;border:1px solid rgba(255,255,255,.12);background:rgba(13,20,38,.7);color:var(--text-dim);cursor:pointer}
+.cat.on{background:var(--accent);color:#05111c;border-color:var(--accent);font-weight:600}
+.count{font-family:var(--font-m);font-size:.7rem;color:var(--text-dim);margin:12px 0}
+.list{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.term{padding:18px 20px;background:var(--glass-bg);backdrop-filter:blur(18px);border:1px solid var(--glass-border);border-radius:var(--r);transition:.25s}
+.term:hover{border-color:rgba(0,212,255,.35);transform:translateY(-2px)}
+.term.hit{border-color:var(--accent);box-shadow:0 0 0 2px rgba(0,212,255,.25)}
+.term h3{font-size:1.05rem;font-weight:700;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.term h3 small{font-family:var(--font-m);font-size:.6rem;font-weight:400;color:var(--accent-2);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.term .d{font-size:.85rem;color:var(--text-dim);margin-top:6px}
+.term .i{font-size:.8rem;color:#ffb08f;margin-top:8px;padding-left:10px;border-left:2px solid rgba(255,107,53,.5)}
+.empty{text-align:center;color:var(--text-dim);padding:40px}
+footer{position:relative;z-index:1;text-align:center;font-family:var(--font-m);font-size:.65rem;color:rgba(255,255,255,.25);padding:30px}
+@media(max-width:800px){.list{grid-template-columns:1fr}nav a:not(.logo){display:none}nav a.keep{display:inline}}
+@media print{body{background:#fff;color:#111}.bg,nav,.bar,.count,footer{display:none!important}.wrap{padding:0}.term{background:#fff;border:1px solid #bbb;break-inside:avoid;backdrop-filter:none}.term .d{color:#222}.term .i{color:#600}h1 .al{color:#0a5;-webkit-text-fill-color:#0a5;background:none}.list{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="bg"><div class="orb o1"></div><div class="orb o2"></div><div class="grid"></div></div>
+<nav><a class="logo keep" href="index.html">LMK<span>.SISR</span></a><div><a href="revision.html">Fiches</a><a class="keep" href="index.html">← Portfolio</a></div></nav>
+<div class="wrap">
+  <div class="tag">// glossaire</div>
+  <h1>Les mots <span class="al">expliqués simplement</span></h1>
+  <p class="lead">Chaque terme est défini en langage courant : à quoi il sert, et une image pour le retenir. Utilise la recherche ou les thèmes. Idéal pour préparer la présentation quand on part de zéro.</p>
+  <div class="bar">
+    <input id="q" type="search" placeholder="Chercher un terme : VLAN, GPO, SNMP…" autocomplete="off" />
+    <div class="cats" id="cats"></div>
+  </div>
+  <div class="count" id="count"></div>
+  <div class="list" id="list"></div>
+</div>
+<footer>© 2026 Mashala Nkole Lenny · BTS SIO SISR · INSTA Paris</footer>
+
+<script>
+const T=[
+/* RÉSEAU */
+['Adresse IP','Réseau',"L'adresse d'un appareil sur le réseau, pour que les autres sachent où lui envoyer les données.","Le numéro de rue et de porte d'une maison."],
+['Passerelle','Réseau',"L'adresse du routeur par lequel un poste passe pour sortir de son réseau (vers un autre réseau ou Internet).","La porte de sortie de l'immeuble."],
+['DNS','Réseau',"Traduit un nom de site (exemple.fr) en adresse IP, pour qu'on n'ait pas à retenir des chiffres.","L'annuaire téléphonique."],
+['DHCP','Réseau',"Distribue automatiquement une adresse IP, une passerelle et un DNS aux appareils qui se connectent.","La réception d'un hôtel qui attribue les chambres."],
+['VLAN','Réseau',"Découpe un même switch en plusieurs réseaux séparés et isolés, par service par exemple.","Des étages différents dans un même immeuble."],
+['Trunk','Réseau',"Un lien qui transporte plusieurs VLAN à la fois entre un switch et un routeur ou un autre switch.","Une autoroute à plusieurs files, une par VLAN."],
+['802.1Q','Réseau',"La norme qui étiquette chaque trame avec son numéro de VLAN, pour savoir à quel réseau elle appartient (dot1Q dans Cisco).","L'étiquette de destination collée sur un colis."],
+['Sous-interface','Réseau',"Une interface virtuelle créée sur un seul port du routeur, une par VLAN.","Plusieurs guichets sur un même comptoir."],
+['Router-on-a-stick','Réseau',"Un routeur relié au switch par un seul lien divisé en sous-interfaces, qui relie les VLAN entre eux.","Un seul couloir qui dessert plusieurs bureaux."],
+['Routeur','Réseau',"Relie des réseaux différents et choisit le chemin des données entre eux.","Le carrefour qui oriente la circulation."],
+['Switch','Réseau',"Relie les appareils d'un même réseau local et envoie les données au bon port.","Un standard téléphonique interne."],
+['RIP','Réseau',"Un protocole qui permet aux routeurs d'échanger automatiquement leurs routes. RIPv2 est la version 2.","Des voisins qui se partagent les plans de la ville."],
+['Broadcast','Réseau',"Un message envoyé à tous les appareils d'un réseau. Trop de broadcasts saturent un réseau à plat.","Une annonce au haut-parleur dans tout un open space."],
+['Ping','Réseau',"Une commande qui teste si un autre appareil répond et mesure le temps de réponse.","Appeler « Allô ? » pour voir si quelqu'un répond."],
+['WAN / LAN','Réseau',"LAN : le réseau interne de l'entreprise. WAN : le côté extérieur, vers Internet.","LAN : l'intérieur de la maison. WAN : la rue."],
+['Pare-feu','Réseau',"Filtre le trafic entrant et sortant selon des règles et bloque ce qui n'est pas autorisé.","Le portier de l'immeuble."],
+['pfSense','Réseau',"Un logiciel libre de pare-feu et de routeur, géré par une interface web.","Un portier configurable depuis un tableau de bord."],
+['NAT','Réseau',"Remplace les adresses internes par une adresse publique pour sortir sur Internet, et cache le réseau interne.","Tout l'immeuble envoie son courrier avec la même adresse."],
+['PAT','Réseau',"Redirige un port de l'adresse publique vers un serveur interne précis (par exemple le port 80 vers le serveur web).","« Pour le site web, allez au 3e étage, porte 50 »."],
+['ACL','Réseau',"Une liste de règles qui autorise ou refuse certains flux selon la source, la destination ou le port.","La liste d'invités à l'entrée d'une soirée."],
+['Moindre privilège','Réseau',"Ne donner à chacun que les droits strictement nécessaires, et rien de plus.","Une clé qui n'ouvre que ton bureau."],
+['SPOF','Réseau',"Un élément unique dont la panne arrête tout un service.","L'unique pont d'une île."],
+['HSRP','Réseau',"Un protocole Cisco où deux routeurs partagent une même adresse virtuelle : si l'un tombe, l'autre prend le relais.","Deux conducteurs de bus, un en réserve."],
+['VIP','Réseau',"L'adresse virtuelle partagée par les routeurs HSRP, utilisée comme passerelle par les postes.","Le numéro d'un standard qui sonne chez l'un ou l'autre."],
+['Préemption','Réseau',"Permet au routeur prioritaire de reprendre le rôle d'actif dès qu'il revient.","Le titulaire qui reprend sa place après une absence."],
+['EtherChannel','Réseau',"Regroupe plusieurs câbles entre deux switchs en un seul lien logique : plus de débit et plus de sécurité.","Plusieurs voies fusionnées en une grosse route."],
+['LACP','Réseau',"Le protocole standard qui négocie et surveille un EtherChannel entre deux équipements.","Le chef de chantier qui coordonne les voies regroupées."],
+['Port-channel','Réseau',"Le lien logique créé par un EtherChannel (Po1 dans la mission 5).","La route unique formée par les voies réunies."],
+['Rapid-PVST+','Réseau',"Évite les boucles dans un réseau avec des liens redondants et réagit en moins d'une seconde à une panne.","Le panneau « sens interdit » qui se déplace en cas de coupure."],
+['Failover','Réseau',"Le basculement automatique vers l'équipement de secours en cas de panne.","Le groupe électrogène qui démarre quand le courant saute."],
+['RTO','Réseau',"Le temps maximal acceptable pour remettre un service en marche après une panne.","Le délai pour que l'ascenseur reparte."],
+/* WINDOWS */
+['Active Directory','Windows',"L'annuaire central de l'entreprise qui regroupe comptes, ordinateurs et droits, pour les gérer depuis un seul endroit.","Le registre central d'une école."],
+['Domaine','Windows',"L'ensemble des comptes et ordinateurs gérés ensemble par Active Directory (exemple : campus.lan).","Le périmètre d'un établissement."],
+['Contrôleur de domaine','Windows',"Le serveur qui héberge l'annuaire et vérifie les connexions des utilisateurs.","Le bureau des inscriptions."],
+['OU','Windows',"Un dossier de rangement dans l'annuaire pour regrouper des comptes ou machines et leur appliquer des GPO.","Une classe dans l'école."],
+['GPO','Windows',"Des règles appliquées automatiquement aux utilisateurs ou aux postes (fond d'écran, blocages, lecteurs réseau…).","Le règlement intérieur qui s'applique à tous automatiquement."],
+['Groupe de sécurité','Windows',"Un ensemble d'utilisateurs auquel on donne des droits d'un coup.","Un badge d'équipe qui ouvre certaines portes."],
+['Héritage','Windows',"Un objet reçoit les règles ou droits de son parent. On peut le couper pour avoir des règles propres.","Les enfants qui suivent les règles de la famille, sauf exception."],
+['ADUC','Windows',"La console graphique « Utilisateurs et ordinateurs Active Directory » pour créer comptes, groupes et OU.","Le guichet d'administration de l'annuaire."],
+['PowerShell','Windows',"Le langage de commandes de Windows pour administrer en tapant des instructions ou en lançant des scripts.","Piloter par écrit plutôt qu'à la souris."],
+['gpupdate','Windows',"La commande qui force un poste à récupérer immédiatement les dernières GPO (gpupdate /force).","Demander à relire le règlement tout de suite."],
+['NTFS','Windows',"Le système de fichiers de Windows, qui gère les droits (lecture, modification…) fichier par fichier.","La serrure de chaque bureau."],
+['ABE','Windows',"Fait disparaître d'un partage les dossiers auxquels l'utilisateur n'a pas accès.","Les portes des autres bureaux sont invisibles."],
+['FSRM','Windows',"Un outil Windows Server pour mettre des quotas d'espace, filtrer les types de fichiers et générer des rapports.","Le gardien qui limite la taille des casiers et refuse certains colis."],
+['Quota','Windows',"Une limite d'espace disque par utilisateur ou dossier.","Un casier de taille fixe."],
+['Défense en profondeur','Windows',"Superposer plusieurs protections pour que si l'une cède, les autres tiennent.","Le château : fossé, mur, porte, garde."],
+/* SERVICES */
+['GLPI','Services',"Un logiciel libre pour gérer le parc informatique (inventaire) et le support (tickets).","Le carnet du matériel et le guichet d'aide réunis."],
+['ITSM','Services',"La façon d'organiser les services informatiques : incidents, demandes, changements, avec des règles et des suivis.","L'organisation d'un service client."],
+['Ticket','Services',"Une demande ou un incident enregistré avec un numéro, un responsable, un statut et un historique.","Un colis suivi avec un numéro."],
+['SLA','Services',"Un engagement de délai de prise en charge ou de résolution d'un ticket.","La promesse « livré en 24 h »."],
+['CMDB','Services',"La base qui décrit tous les équipements et leurs liens, avec leur état.","L'inventaire vivant du matériel."],
+['Agent','Services',"Un petit programme installé sur une machine pour envoyer ses informations à un serveur central.","Un capteur posé sur chaque patient."],
+['N1 / N2','Services',"Niveaux de support : N1 traite les demandes simples, N2 les cas plus techniques, N3 les experts.","Le standard, puis le technicien, puis l'ingénieur."],
+['LAMP','Services',"L'ensemble Linux, Apache, MariaDB et PHP qui permet d'héberger une application web.","Les quatre pièces d'un moteur de site web."],
+['Apache','Services',"Le serveur web qui envoie les pages aux navigateurs.","Le serveur de salle de restaurant."],
+['MariaDB','Services',"Le système de base de données qui range les informations de l'application.","L'armoire à dossiers de l'application."],
+['Debian','Services',"Une distribution Linux stable, très utilisée sur les serveurs.","Le système d'exploitation du serveur."],
+['Zabbix','Services',"Un logiciel libre de supervision qui mesure en continu l'état des serveurs et réseaux et envoie des alertes.","La salle de surveillance d'un hôpital."],
+['SNMP','Services',"Un protocole pour interroger des équipements réseau (pare-feu, switchs…) sur leur état, sans rien installer dessus.","Demander à l'équipement « comment tu vas ? »."],
+['Communauté SNMP','Services',"Un mot de passe partagé qui autorise la lecture des informations SNMP d'un équipement.","Le mot de passe du badge de lecture."],
+['Template','Services',"Un modèle prêt à l'emploi dans Zabbix qui définit quoi mesurer pour un type d'équipement.","Une fiche de contrôle toute prête."],
+['Trigger','Services',"Une règle qui déclenche une alerte quand une mesure franchit un seuil.","L'alarme qui sonne à 90 °C."],
+['Dashboard','Services',"Un tableau de bord qui affiche les indicateurs importants en un coup d'œil.","Le tableau de bord de la voiture."],
+['Supervision','Services',"Surveiller en continu l'état du système pour détecter les problèmes avant les utilisateurs.","Un médecin qui suit les constantes."],
+['MCO','Services',"Le maintien en condition opérationnelle : tout ce qui garde le système en état de marche (supervision, maintenance, support).","L'entretien régulier d'une voiture."],
+['Sauvegarde','Services',"Une copie des données pour pouvoir les restaurer après une panne ou une attaque. La règle 3-2-1 : 3 copies, 2 supports, 1 hors-site.","Un double de tes clés rangé ailleurs."],
+['PRA / PCA','Services',"Plans qui décrivent comment reprendre ou continuer l'activité après un incident grave.","Le plan d'évacuation et de relance."],
+/* SÉCURITÉ */
+['Ransomware','Sécurité',"Un logiciel malveillant qui chiffre tes données et réclame une rançon pour les rendre.","Un cambrioleur qui verrouille ton coffre."],
+['RaaS','Sécurité',"Un ransomware loué clé en main à des affiliés, comme un service.","Un logiciel criminel en location."],
+['Triple extorsion','Sécurité',"Chiffrer les données, menacer de les publier et faire pression sur les clients et partenaires.","Trois leviers de pression à la fois."],
+['EDR','Sécurité',"Un logiciel sur les postes qui détecte et bloque les comportements suspects en temps réel.","Un vigile dans chaque pièce."],
+['Air-gap','Sécurité',"Une copie de sauvegarde totalement déconnectée du réseau, que le ransomware ne peut pas atteindre.","Un coffre dans un autre bâtiment."],
+['Zero Trust','Sécurité',"Un modèle où personne n'est cru par défaut : chaque accès est vérifié, même à l'intérieur du réseau.","Montrer son badge à chaque porte."],
+['MFA','Sécurité',"Se connecter avec au moins deux preuves (mot de passe + code sur téléphone).","Une clé et un code pour ouvrir le coffre."],
+['Microsegmentation','Sécurité',"Découper le réseau en zones très petites pour qu'une machine piratée ne puisse pas rebondir partout.","Des cloisons étanches dans un navire."],
+['ZTNA','Sécurité',"Donne accès à une application précise plutôt qu'à tout le réseau, après vérification de l'identité.","Un badge pour une seule salle, pas pour tout le bâtiment."],
+['UEBA','Sécurité',"Une analyse du comportement des utilisateurs qui repère ce qui sort de l'ordinaire (connexion inhabituelle, téléchargement massif).","Le banquier qui s'étonne d'un achat inhabituel."],
+['Phishing','Sécurité',"Un faux message (mail, SMS) qui imite une entité de confiance pour voler des identifiants.","Un faux facteur qui sonne pour voler ton courrier."],
+['ANSSI','Sécurité',"L'agence nationale française de la sécurité des systèmes d'information : elle publie guides, alertes et référentiels.","Les pompiers de la cybersécurité."],
+['CERT-FR','Sécurité',"Le centre de veille de l'ANSSI qui publie les alertes et bulletins de sécurité.","Le bulletin météo des cybermenaces."],
+['NIS2','Sécurité',"Une directive européenne qui impose aux entités importantes des mesures de cybersécurité et de déclaration d'incidents.","Le code de la route de la cybersécurité en Europe."],
+['EBIOS','Sécurité',"La méthode française d'analyse de risques : ce qu'on protège, les menaces, les mesures à prendre.","Un audit de sécurité d'une maison."],
+/* OUTILS */
+['Packet Tracer','Outils',"Un simulateur de réseau Cisco pour construire et tester une maquette sans matériel réel.","Un simulateur de vol pour les réseaux."],
+['CLI','Outils',"L'interface en ligne de commande : on pilote un équipement en tapant des instructions.","Parler à la machine par écrit."],
+['GUI','Outils',"L'interface graphique : on pilote avec la souris et des fenêtres.","Montrer du doigt plutôt que décrire."],
+['Wireshark','Outils',"Un outil qui capture et affiche le trafic réseau pour l'analyser.","Écouter ce qui passe dans les tuyaux."],
+['E5 / E6','Outils',"Épreuves du BTS SIO : E5 sur la production et la fourniture de services, E6 sur le cyber et la mise en œuvre de solutions.","Les deux oraux professionnels du BTS."],
+];
+const cats=['Tous',...new Set(T.map(t=>t[1]))];
+const catsEl=document.getElementById('cats'),list=document.getElementById('list'),q=document.getElementById('q'),count=document.getElementById('count');
+let cat='Tous';
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+cats.forEach(c=>{const b=document.createElement('button');b.className='cat'+(c==='Tous'?' on':'');b.textContent=c;b.onclick=()=>{cat=c;document.querySelectorAll('.cat').forEach(x=>x.classList.toggle('on',x===b));render()};catsEl.appendChild(b)});
+function render(){
+  const v=norm(q.value.trim());
+  const res=T.filter(t=>(cat==='Tous'||t[1]===cat)&&(!v||norm(t[0]+' '+t[2]+' '+t[3]).includes(v)))
+    .sort((a,b)=>a[0].localeCompare(b[0],'fr'));
+  count.textContent=res.length+' terme'+(res.length>1?'s':'');
+  list.innerHTML=res.length?res.map(t=>`<div class="term${v&&norm(t[0])===v?' hit':''}" id="t-${norm(t[0]).replace(/[^a-z0-9]+/g,'-')}"><h3>${t[0]}<small>${t[1]}</small></h3><p class="d">${t[2]}</p><p class="i">💡 ${t[3]}</p></div>`).join(''):'<div class="empty">Aucun terme trouvé. Essaie un autre mot.</div>';
+}
+q.addEventListener('input',render);
+const p=new URLSearchParams(location.search).get('q');if(p)q.value=p;
+render();
+</script>
+</body>
+</html>

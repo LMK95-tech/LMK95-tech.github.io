@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LMK.SISR — Portfolio E5/E6 | Mashala Nkole Lenny</title>
+  <meta name="description" content="Portfolio BTS SIO SISR de Lenny Mashala Nkole : 8 missions E5, MCO, veille technologique, fiches de révision et glossaire." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;600&display=swap" rel="stylesheet" />
@@ -328,6 +329,35 @@
     .rv { opacity:0;transform:translateY(26px);transition:opacity .55s ease,transform .55s ease; }
     .rv.vis { opacity:1;transform:translateY(0); }
 
+
+    /* ===== AJOUTS : progression, nav, révision, finitions ===== */
+    .progress { position:fixed;top:0;left:0;height:3px;width:0;z-index:300;background:linear-gradient(90deg,var(--accent),var(--accent-2),var(--accent-3));box-shadow:0 0 12px rgba(0,212,255,.6); }
+    .nav-links a.active { color:var(--accent); }
+    .nav-burger { display:none;background:none;border:1px solid var(--glass-border);color:var(--accent);font-size:1.2rem;border-radius:8px;padding:4px 10px;cursor:pointer; }
+    section + section { border-top:1px solid rgba(255,255,255,.04); }
+    .hero-card { animation:floaty 6s ease-in-out infinite; }
+    @keyframes floaty { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+    .glass:hover { border-color:rgba(0,212,255,.28); }
+    a:focus-visible, button:focus-visible { outline:2px solid var(--accent);outline-offset:3px;border-radius:8px; }
+    ::selection { background:rgba(0,212,255,.3); }
+    ::-webkit-scrollbar { width:10px } ::-webkit-scrollbar-track { background:var(--bg-0) } ::-webkit-scrollbar-thumb { background:rgba(0,212,255,.25);border-radius:10px }
+    .rev-grid { display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:900px;margin:0 auto; }
+    .rev-card { padding:32px 28px;text-decoration:none;color:inherit;display:block;transition:all .3s; }
+    .rev-card:hover { transform:translateY(-6px);box-shadow:0 20px 50px rgba(0,212,255,.14);border-color:rgba(0,212,255,.4); }
+    .rev-ico { font-size:2rem;margin-bottom:14px; }
+    .rev-card h3 { font-size:1.2rem;font-weight:800;margin-bottom:8px; }
+    .rev-card p { font-size:.82rem;color:var(--text-dim);line-height:1.65;margin-bottom:16px; }
+    .rev-go { font-family:var(--font-m);font-size:.72rem;color:var(--accent);letter-spacing:.06em; }
+    @media (max-width:1100px) { .nav-links { gap:16px; } }
+    @media (max-width:960px) { .rev-grid { grid-template-columns:1fr; } }
+    @media (max-width:760px) {
+      .nav-burger { display:block; }
+      .nav-links { display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;background:rgba(5,8,16,.96);backdrop-filter:blur(20px);border-bottom:1px solid rgba(0,212,255,.15); }
+      .nav-links.open { display:flex; }
+      .nav-links li a { display:block;padding:14px 24px; }
+    }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important;transition:none!important; } .rv { opacity:1;transform:none; } }
+
     /* RESPONSIVE */
     @media (max-width:960px) {
       .hero-grid { grid-template-columns:1fr; }
@@ -342,7 +372,6 @@
     }
     @media (max-width:600px) {
       .missions-grid { grid-template-columns:1fr; }
-      .nav-links { display:none; }
       section { padding:60px 0; }
       .pourquoi-grid { grid-template-columns:1fr; }
       .vaxe-stats { grid-template-columns:1fr 1fr; }
@@ -362,16 +391,19 @@
 </div>
 
 <!-- NAV -->
+<div class="progress" id="progress"></div>
 <nav>
   <a href="#hero" class="nav-logo">LMK<span>.SISR</span></a>
+  <button class="nav-burger" aria-label="Menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
   <ul class="nav-links">
     <li><a href="#certifs">Certifs</a></li>
     <li><a href="#missions">E5</a></li>
     <li><a href="#mco">MCO</a></li>
     <li><a href="#veille">Veille</a></li>
-    <li><a href="#e6">E6</a></li>
-    <li><a href="#tableau">Tableau</a></li>
-    <li><a href="https://lmk95-tech.github.io/CV_MASHALA_LENNY.pdf" target="_blank">CV</a></li>
+    <li><a href="#e6">E6 &amp; Docs</a></li>
+    <li><a href="#revision">Révision</a></li>
+    <li><a href="glossaire.html">Glossaire</a></li>
+        <li><a href="https://lmk95-tech.github.io/CV_MASHALA_LENNY.pdf" target="_blank">CV</a></li>
   </ul>
 </nav>
 
@@ -380,7 +412,7 @@
   <div class="wrap">
     <div class="hero-grid">
       <div class="rv">
-        <div class="hero-badge"><span class="dot"></span>Disponible · BTS SIO SISR 2026</div>
+        <div class="hero-badge"><span class="dot"></span>Recherche alternance · BTS SIO SISR 2027</div>
         <h1 class="hero-name">MASHALA<br>NKOLE<br><span class="hl">LENNY.</span></h1>
         <div class="hero-sub">// Étudiant BTS SIO option SISR — INSTA Paris</div>
         <p class="hero-desc">2ᵉ année à l'INSTA Paris. Spécialisé en administration systèmes, infrastructures réseaux et cybersécurité. Passionné par la supervision, la sécurisation et l'architecture des SI.</p>
@@ -397,9 +429,9 @@
         <div class="hc-avatar">LMK</div>
         <div class="hc-row"><span class="lbl">École</span><span class="val">INSTA Paris</span></div>
         <div class="hc-row"><span class="lbl">Formation</span><span class="val">BTS SIO SISR</span></div>
-        <div class="hc-row"><span class="lbl">Année</span><span class="val">2026</span></div>
+        <div class="hc-row"><span class="lbl">Année</span><span class="val">2026 – 2027</span></div>
         <div class="hc-row"><span class="lbl">Missions E5</span><span class="val">8 / 8</span></div>
-        <div class="hc-row"><span class="lbl">Certifications</span><span class="val">Cisco × 3</span></div>
+        <div class="hc-row"><span class="lbl">Certifications</span><span class="val">Cisco × 2 · EBIOS</span></div>
         <div class="hc-row"><span class="lbl">Spécialité</span><span class="val">SISR · MCO</span></div>
       </div>
     </div>
@@ -411,9 +443,9 @@
   <div class="wrap">
     <div class="sh rv">
       <div class="sh-tag">// certifications</div>
-      <h2 class="sh-title">Certifications <span class="al">Cisco Academy</span></h2>
+      <h2 class="sh-title">Mes <span class="al">Certifications</span></h2>
       <div class="sh-div"></div>
-      <p class="sh-desc">Compétences officiellement validées en cybersécurité, IoT et réseaux.</p>
+      <p class="sh-desc">Compétences officiellement validées en cybersécurité, IoT et gestion des risques.</p>
     </div>
     <div class="certif-grid">
       <a href="https://lmk95-tech.github.io/I2CSUpdate20260412-31-c2utse.pdf" target="_blank" class="glass certif-card rv">
@@ -428,35 +460,11 @@
         <div class="certif-meta">Cisco Academy · Vérifié · Juin 2025</div>
         <p class="certif-desc">Architecture IoT, protocoles de communication, sécurisation des objets connectés et cas d'usage industriels.</p>
       </a>
-      <div class="glass certif-card pending rv">
-        <div class="certif-ico">🔵</div>
-        <h3>Networking Essentials</h3>
-        <div class="certif-meta">Cisco Academy · En cours · 2026</div>
-        <p class="certif-desc">Architecture réseau avancée, adressage IP, équipements d'interconnexion et modèle OSI/TCP-IP — certification en préparation.</p>
-        <span class="pending-badge">⏳ En préparation</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- MISSIONS E5 -->
-<section id="missions">
-  <div class="wrap">
-    <div class="sh rv">
-      <div class="sh-tag">// dossier technique</div>
-      <h2 class="sh-title">Missions <span class="al">Épreuve E5</span></h2>
-      <div class="sh-div"></div>
-      <p class="sh-desc">8 missions techniques SISR — cliquez pour ouvrir en plein écran ou télécharger le PDF.</p>
-    </div>
-    <div class="missions-grid">
-      <div class="glass mcard rv" onclick="openIframe('mission01','Mission 01 — DHCP & RIPv2','mission01.pdf')">
-        <div class="mnum">Mission 01</div><div class="mtitle">DHCP & Routage RIPv2</div>
-        <p class="mdesc">Configuration DHCP et routage dynamique RIPv2 sur équipements Cisco IOS.</p>
-        <div class="mtechs"><span class="tt">Cisco IOS</span><span class="tt">RIPv2</span><span class="tt">DHCP</span></div>
-        <div class="mcard-btns">
-          <div class="mbtn-view">▶ Visualiser</div>
-          <a class="mbtn-dl" href="#" onclick="tryPdf(event,'https://lmk95-tech.github.io/mission01.pdf','https://lmk95-tech.github.io/mission01.html')">↓ PDF</a>
-        </div>
+      <div class="glass certif-card rv">
+        <div class="certif-ico">🧭</div>
+        <h3>EBIOS Risk Manager</h3>
+        <div class="certif-meta">ANSSI / Club EBIOS · Obtenue · 2026</div>
+        <p class="certif-desc">Méthode officielle française d'analyse des risques de sécurité : identifier ce qu'on protège, qui peut l'attaquer et comment réduire le risque.</p>
       </div>
       <div class="glass mcard rv" onclick="openIframe('mission02','Mission 02 — Segmentation VLAN','mission02.pdf')">
         <div class="mnum">Mission 02</div><div class="mtitle">Segmentation VLAN</div>
@@ -932,10 +940,36 @@
       </a>
       <a href="https://lmk95-tech.github.io/E5_Tableau_synthese_LMK_2027.xlsx" target="_blank" class="glass dcard rv">
         <div class="dico">📊</div>
-        <div class="dinfo"><h3>Tableau de Synthèse E5</h3><p>Réalisations professionnelles — Session 2026</p></div>
+        <div class="dinfo"><h3>Tableau de Synthèse E5</h3><p>Réalisations professionnelles — Session 2027</p></div>
         <span class="darr">↗</span>
       </a>
 
+    </div>
+  </div>
+</section>
+
+<!-- REVISION -->
+<section id="revision">
+  <div class="wrap">
+    <div class="sh rv">
+      <div class="sh-tag">// apprendre &amp; présenter</div>
+      <h2 class="sh-title">Fiches de <span class="al">révision</span></h2>
+      <div class="sh-div"></div>
+      <p class="sh-desc">Tout expliqué simplement, même si on part de zéro : une fiche par mission et un glossaire de tous les termes.</p>
+    </div>
+    <div class="rev-grid">
+      <a href="revision.html" class="glass rev-card rv">
+        <div class="rev-ico">🧠</div>
+        <h3>Fiches de révision</h3>
+        <p>8 missions E5, MCO, veille et conseils d'oral : contexte, solution expliquée avec des images simples, valeurs à retenir et questions du jury avec réponses cachées.</p>
+        <span class="rev-go">Ouvrir les fiches →</span>
+      </a>
+      <a href="glossaire.html" class="glass rev-card rv">
+        <div class="rev-ico">📖</div>
+        <h3>Glossaire</h3>
+        <p>Les termes techniques (VLAN, GPO, HSRP, SNMP…) définis en langage courant, avec recherche et filtres par thème.</p>
+        <span class="rev-go">Ouvrir le glossaire →</span>
+      </a>
     </div>
   </div>
 </section>
@@ -949,6 +983,8 @@
         <a href="https://github.com/lmk95-tech" target="_blank">GitHub</a>
         <a href="https://lmk95-tech.github.io/CV_MASHALA_LENNY.pdf" target="_blank">CV PDF</a>
         <a href="https://lmk95-tech.github.io/veille.pdf" target="_blank">Veille PDF</a>
+        <a href="revision.html">Fiches</a>
+        <a href="glossaire.html">Glossaire</a>
       </div>
     </div>
     <div class="fcopy">© 2026 Mashala Nkole Lenny · BTS SIO SISR · INSTA Paris · Tous droits réservés</div>
@@ -1033,6 +1069,21 @@
   setTimeout(() => {
     document.querySelectorAll('#panel-ransomware .rv').forEach(el => el.classList.add('vis'));
   }, 300);
+
+  /* ====== PROGRESSION + NAV ACTIVE ====== */
+  (function(){
+    const bar=document.getElementById('progress');
+    const links=[...document.querySelectorAll('.nav-links a[href^="#"]')];
+    const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    function onScroll(){
+      const h=document.documentElement;
+      bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+      let cur=null; secs.forEach(sec=>{ if(sec.getBoundingClientRect().top<=120) cur=sec.id; });
+      links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
+    }
+    addEventListener('scroll',onScroll,{passive:true}); onScroll();
+    document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>document.querySelector('.nav-links').classList.remove('open')));
+  })();
 </script>
 </body>
 </html>
