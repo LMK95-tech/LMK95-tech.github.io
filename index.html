@@ -358,6 +358,26 @@
     }
     @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important;transition:none!important; } .rv { opacity:1;transform:none; } }
 
+    /* ===== SÉPARATION DES BLOCS ===== */
+    section { padding:110px 0; position:relative; }
+    section:nth-of-type(even) { background:linear-gradient(180deg,rgba(13,20,38,.55),rgba(13,20,38,.2)); }
+    section + section { border-top:none; }
+    section + section::before { content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(520px,70%);height:1px;background:linear-gradient(90deg,transparent,rgba(0,212,255,.55),transparent); }
+    .sh { margin-bottom:64px; }
+    .certif-grid,.missions-grid,.docs-grid,.mco-grid { gap:26px; }
+    .grp { display:flex;align-items:center;gap:16px;margin:54px 0 22px; }
+    .sh + .grp { margin-top:0; }
+    .grp-l { width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:var(--font-m);font-weight:700;color:#05111c;background:linear-gradient(135deg,var(--accent),var(--accent-2)); flex-shrink:0; }
+    .grp h3 { font-size:1.15rem;font-weight:800; }
+    .grp p { font-size:.78rem;color:var(--text-dim);font-family:var(--font-m); }
+    .grp + .missions-grid { padding-bottom:6px; }
+    .certif-link { display:inline-block;margin-top:12px;font-family:var(--font-m);font-size:.7rem;color:var(--accent); }
+    .mcard { padding:26px 22px 22px; }
+    .pcard,.vfiche-row { }
+    .veille-tabs { margin-bottom:40px; }
+    .pourquoi-title { margin:56px 0 22px; }
+    @media (max-width:960px) { section { padding:80px 0; } .sh { margin-bottom:44px; } }
+
     /* RESPONSIVE */
     @media (max-width:960px) {
       .hero-grid { grid-template-columns:1fr; }
@@ -460,11 +480,36 @@
         <div class="certif-meta">Cisco Academy · Vérifié · Juin 2025</div>
         <p class="certif-desc">Architecture IoT, protocoles de communication, sécurisation des objets connectés et cas d'usage industriels.</p>
       </a>
-      <div class="glass certif-card rv">
+      <a href="https://cyber.gouv.fr/securisation/analyse-des-risques/methode-ebios-rm/" target="_blank" rel="noopener" class="glass certif-card rv">
         <div class="certif-ico">🧭</div>
         <h3>EBIOS Risk Manager</h3>
         <div class="certif-meta">ANSSI / Club EBIOS · Obtenue · 2026</div>
         <p class="certif-desc">Méthode officielle française d'analyse des risques de sécurité : identifier ce qu'on protège, qui peut l'attaquer et comment réduire le risque.</p>
+        <span class="certif-link">Voir la méthode officielle ↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- MISSIONS E5 -->
+<section id="missions">
+  <div class="wrap">
+    <div class="sh rv">
+      <div class="sh-tag">// dossier technique</div>
+      <h2 class="sh-title">Missions <span class="al">Épreuve E5</span></h2>
+      <div class="sh-div"></div>
+      <p class="sh-desc">8 missions techniques SISR — cliquez pour ouvrir en plein écran ou télécharger le PDF.</p>
+    </div>
+    <div class="grp rv"><span class="grp-l">A</span><div><h3>Réseau</h3><p>Adressage, segmentation, protection et haute disponibilité</p></div></div>
+    <div class="missions-grid">
+      <div class="glass mcard rv" onclick="openIframe('mission01','Mission 01 — DHCP & RIPv2','mission01.pdf')">
+        <div class="mnum">Mission 01</div><div class="mtitle">DHCP & Routage RIPv2</div>
+        <p class="mdesc">Configuration DHCP et routage dynamique RIPv2 sur équipements Cisco IOS.</p>
+        <div class="mtechs"><span class="tt">Cisco IOS</span><span class="tt">RIPv2</span><span class="tt">DHCP</span></div>
+        <div class="mcard-btns">
+          <div class="mbtn-view">▶ Visualiser</div>
+          <a class="mbtn-dl" href="#" onclick="tryPdf(event,'https://lmk95-tech.github.io/mission01.pdf','https://lmk95-tech.github.io/mission01.html')">↓ PDF</a>
+        </div>
       </div>
       <div class="glass mcard rv" onclick="openIframe('mission02','Mission 02 — Segmentation VLAN','mission02.pdf')">
         <div class="mnum">Mission 02</div><div class="mtitle">Segmentation VLAN</div>
@@ -473,15 +518,6 @@
         <div class="mcard-btns">
           <div class="mbtn-view">▶ Visualiser</div>
           <a class="mbtn-dl" href="#" onclick="tryPdf(event,'https://lmk95-tech.github.io/mission02.pdf','https://lmk95-tech.github.io/mission02.html')">↓ PDF</a>
-        </div>
-      </div>
-      <div class="glass mcard rv" onclick="openIframe('mission03_ad_gpo','Mission 03 — Active Directory & GPO','mission03_ad_gpo.pdf')">
-        <div class="mnum">Mission 03</div><div class="mtitle">Active Directory & GPO</div>
-        <p class="mdesc">Déploiement d'un domaine AD avec stratégies de groupe pour gestion centralisée.</p>
-        <div class="mtechs"><span class="tt">AD DS</span><span class="tt">GPO</span><span class="tt">DNS</span></div>
-        <div class="mcard-btns">
-          <div class="mbtn-view">▶ Visualiser</div>
-          <a class="mbtn-dl" href="#" onclick="tryPdf(event,'https://lmk95-tech.github.io/mission03_ad_gpo.pdf','https://lmk95-tech.github.io/mission03_ad_gpo.html')">↓ PDF</a>
         </div>
       </div>
       <div class="glass mcard rv" onclick="openIframe('mission04_nat_pfsense','Mission 04 — NAT/PAT pfSense','mission04_nat_pfsense.pdf')">
@@ -502,6 +538,18 @@
           <a class="mbtn-dl" href="#" onclick="tryPdf(event,'https://lmk95-tech.github.io/mission05_hsrp_lacp.pdf','https://lmk95-tech.github.io/mission05_hsrp_lacp.html')">↓ PDF</a>
         </div>
       </div>
+    </div>
+    <div class="grp rv"><span class="grp-l">B</span><div><h3>Systèmes Windows</h3><p>Annuaire, règles de sécurité et serveur de fichiers</p></div></div>
+    <div class="missions-grid">
+      <div class="glass mcard rv" onclick="openIframe('mission03_ad_gpo','Mission 03 — Active Directory & GPO','mission03_ad_gpo.pdf')">
+        <div class="mnum">Mission 03</div><div class="mtitle">Active Directory & GPO</div>
+        <p class="mdesc">Déploiement d'un domaine AD avec stratégies de groupe pour gestion centralisée.</p>
+        <div class="mtechs"><span class="tt">AD DS</span><span class="tt">GPO</span><span class="tt">DNS</span></div>
+        <div class="mcard-btns">
+          <div class="mbtn-view">▶ Visualiser</div>
+          <a class="mbtn-dl" href="#" onclick="tryPdf(event,'https://lmk95-tech.github.io/mission03_ad_gpo.pdf','https://lmk95-tech.github.io/mission03_ad_gpo.html')">↓ PDF</a>
+        </div>
+      </div>
       <div class="glass mcard rv" onclick="openIframe('mission06_ntfs_fsrm','Mission 06 — NTFS, ABE & FSRM','mission06_ntfs_fsrm.pdf')">
         <div class="mnum">Mission 06</div><div class="mtitle">NTFS, ABE & FSRM</div>
         <p class="mdesc">Droits NTFS granulaires, ABE et FSRM pour la gestion avancée des ressources fichiers.</p>
@@ -511,6 +559,9 @@
           <a class="mbtn-dl" href="#" onclick="tryPdf(event,'https://lmk95-tech.github.io/mission06_ntfs_fsrm.pdf','https://lmk95-tech.github.io/mission06_ntfs_fsrm.html')">↓ PDF</a>
         </div>
       </div>
+    </div>
+    <div class="grp rv"><span class="grp-l">C</span><div><h3>Services &amp; MCO</h3><p>Support utilisateurs et supervision</p></div></div>
+    <div class="missions-grid">
       <div class="glass mcard rv" onclick="openIframe('mission07_glpi','Mission 07 — GLPI 10 Helpdesk','mission07_glpi.pdf')">
         <div class="mnum">Mission 07</div><div class="mtitle">GLPI 10 Helpdesk</div>
         <p class="mdesc">ITSM GLPI 10 sur stack LAMP avec FusionInventory pour la gestion de parc.</p>
